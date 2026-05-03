@@ -1,0 +1,25 @@
+workspace:
+  packageSet:
+    registry: 63.2.0
+  extraPackages:
+    sigil:
+      path: /Users/afc/work/afc-work/purescript-hylograph-libs/purescript-sigil
+    specimen:
+      path: /Users/afc/work/afc-work/code-typography/specimen
+
+package:
+  name: the-prelude
+  description: "PureScript Prelude as a typeset book — every module of purescript-prelude rendered as a Specimen, ordered by topological sort of the import graph."
+  dependencies:
+    - aff
+    - arrays
+    - effect
+    - maybe
+    - parallel
+    - prelude
+    - specimen
+    - strings
+  bundle:
+    module: ThePrelude.Main
+    outfile: public/bundle.js
+    platform: browser
