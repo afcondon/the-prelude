@@ -2,4 +2,9 @@
 output/
 node_modules/
 .DS_Store
-public/bundle.js
+.psc-ide-port
+
+# Note: public/bundle.js IS tracked. The site is deployed by pushing the
+# `public/` tree as the gh-pages branch (`git subtree push --prefix
+# public origin gh-pages`), so the built artifact has to live in main's
+# HEAD. Re-bundle and commit when source changes.

@@ -6,6 +6,14 @@ workspace:
       path: /Users/afc/work/afc-work/purescript-hylograph-libs/purescript-sigil
     specimen:
       path: /Users/afc/work/afc-work/code-typography/specimen
+    # Hylograph libs published to the registry but not yet in package set 63.2.0.
+    # These are the four needed by the simulation demo + our beeswarm.
+    hylograph-d3-kernel: "0.1.0"
+    hylograph-graph: "0.3.0"
+    hylograph-selection: "0.5.1"
+    hylograph-simulation: "0.5.0"
+    hylograph-simulation-core: "0.1.0"
+    hylograph-transitions: "0.1.0"
 
 package:
   name: the-prelude
@@ -14,11 +22,24 @@ package:
     - aff
     - arrays
     - effect
+    - either
+    - foldable-traversable
+    - hylograph-d3-kernel
+    - hylograph-graph
+    - hylograph-selection
+    - hylograph-simulation
+    - hylograph-transitions
+    - integers
     - maybe
+    - numbers
+    - nullable
+    - ordered-collections
     - parallel
     - prelude
+    - refs
     - specimen
     - strings
+    - tuples
   bundle:
     module: ThePrelude.Main
     outfile: public/bundle.js

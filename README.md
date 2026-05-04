@@ -1,43 +1,137 @@
 # The Prelude
 
-PureScript's [`prelude`](https://github.com/purescript/purescript-prelude) typeset as a single printed-quality book — every module rendered as a [Specimen](https://github.com/afcondon/specimen), ordered by topological sort of the import graph.
+PureScript's [`purescript-prelude`](https://github.com/purescript/purescript-prelude) typeset as a single printed-quality book — every module rendered as a [Specimen](https://github.com/afcondon/specimen), ordered by topological sort of the import graph and prefaced by a force-directed beeswarm of the same dependency graph.
 
 Companion to [The Elements of PureScript Style](https://github.com/afcondon/elements-of-purescript-style); they sit as peer repos under `code-typography/`.
 
-## Status
+**Live**: published to GitHub Pages — eventually `theprelude.purescri.pt` (CNAME pending), for now `https://afcondon.github.io/the-prelude/`.
 
-Early prototype. Currently renders three foundational modules (`Control.Semigroupoid`, `Control.Category`, `Data.Functor`) to prove the seam with Specimen. Topological sort of the full prelude, the Minard-style topographic beeswarm prelude, and per-namespace marginalia colour-coding all pending.
+## What's in it
+
+- All 50 modules of `purescript-prelude 6.0.2` rendered through Specimen's typesetting pipeline.
+- A vertical beeswarm sidebar in the left margin: one bubble per module, packed by depth in the import graph; the active bubble is the module currently in view, click any bubble to jump.
+- Per-module accent colours that cascade through marginalia and commentary.
+- A right margin column carrying small "commentary chips" — clicking one expands an essay-sized panel inline in the middle column, in the module's own colour. Multiple authors per symbol get stacked chips. See *Commentary* below.
+
+## Commentary
+
+The right margin is **swappable**. Each commentary track is a directory under `public/commentary/`:
+
+```
+public/commentary/
+  afc/
+    Control.Category.md
+    Data.Functor.md
+    ...
+```
+
+Inside each markdown file, sections are introduced by `## <symbol-key>` headings:
+
+- `## map` for a value
+- `## class Functor` for a class
+- `## instance functorMaybe` for a named instance
+- `## data Proxy` for a foreign type
+
+The body of each section is regular markdown — paragraphs, inline `code`, [links](https://example.com), `**bold**`. You can link into the book itself with anchors like `[Functor](#mod-data-functor)` (the slug is the lowercased module name with `.` → `-`).
+
+To add a new commentary track:
+
+1. Create `public/commentary/<your-slug>/` with one `.md` file per module you want to comment on.
+2. Add an entry to `commentaryTracks` in `src/ThePrelude/Main.purs`:
+   ```purescript
+   commentaryTracks =
+     [ { slug: "afc",     displayName: "AFC" }
+     , { slug: "<yours>", displayName: "<Display Name>" }
+     ]
+   ```
+3. Rebuild + redeploy (`spago bundle && git subtree push --prefix public origin gh-pages`).
+
+The book makes no attempt to merge tracks into one canonical voice — every author's chip appears side-by-side in the margin, click any to read that voice. Empty modules in your track simply don't appear; you can comment on as many or as few symbols as you like.
+
+## Build
+
+This project depends on two **unpublished** PureScript packages, currently kept as local checkouts:
+
+- [`afcondon/specimen`](https://github.com/afcondon/specimen) — the typesetting engine (block parser, alignment, marginalia, commentary)
+- [`hylograph-libs/purescript-sigil`](https://github.com/afcondon/purescript-hylograph-libs) — the rendering primitive used by Specimen
+
+Neither is yet on the PureScript registry — Specimen is still maturing in shape; Sigil ships as part of the Hylograph monorepo. The `spago.yaml` references both via local paths:
+
+```yaml
+extraPackages:
+  sigil:
+    path: /path/to/purescript-sigil
+  specimen:
+    path: /path/to/specimen
+```
+
+You'll need to clone both as siblings (and update those paths to wherever you've put them):
+
+```bash
+mkdir code-typography
+cd code-typography
+
+git clone https://github.com/afcondon/specimen
+git clone https://github.com/afcondon/the-prelude
+
+# Sigil is one of many libraries inside the hylograph-libs monorepo.
+# Adjust the path in spago.yaml accordingly.
+```
+
+Then:
+
+```bash
+cd the-prelude
+spago bundle
+npx http-server public -p 3009 -c-1 --cors
+open http://localhost:3009/
+```
+
+## Deploy
+
+The site deploys via GitHub Pages from the `gh-pages` branch:
+
+```bash
+spago bundle                                    # rebuild public/bundle.js
+git add public/bundle.js && git commit          # ensure bundle is in main's HEAD
+git push                                        # push main
+git subtree push --prefix public origin gh-pages   # publish public/ as gh-pages root
+```
+
+In repo Settings → Pages, source is **Deploy from branch**, branch `gh-pages`, folder `/` (root).
 
 ## Architecture
 
 ```
    the-prelude (this repo)
         │
-        ├── ThePrelude.Main          fetches manifest, parTraverse fetches sources,
-        │                            renders each via Specimen, concatenates
+        ├── ThePrelude.Main          fetches manifest, parTraverse fetches sources
+        │                            and commentary, builds DAG, topo-sorts,
+        │                            renders each module via Specimen
         │
-        └── public/examples/*.purs   the prelude module sources, served as static assets
-                  
-   specimen (path-extraPackage)
+        ├── ThePrelude.Topo          import graph + topo + longest-path layering
+        ├── ThePrelude.Beeswarm      D3 force-sim packing of the bubble column
+        │
+        ├── public/examples/*.purs   prelude module sources, served as static assets
+        └── public/commentary/*/    margin-note tracks (one dir per author)
+
+   specimen (sibling repo)
         │
         └── Specimen.{Block, Markdown, Render, Sig, Preprocess, ...}
-                                     reused as a library
+                                     reused as a library — the typesetting engine.
+                                     Knows nothing about commentary semantics, just
+                                     receives Map String (Array NoteCard).
 ```
 
-## Build
+Specimen is **library code only** — it doesn't know which book is being rendered. The Prelude is one of multiple intended consumers; the same scaffolding will host a typeset numerics group with Harry Garrood's commentary, Halogen with Honeyman et al., and so on.
 
-Requires a sibling clone of `specimen` at `../specimen` and `purescript-sigil` per the path in `spago.yaml`.
+## Status
 
-```bash
-spago bundle
-npx http-server public -p 3009 -c-1 --cors
-open http://localhost:3009/
-```
+Early publication — content is sparse (sample commentary on two modules). The plan is to swap the demo content for [Phil Freeman's *Counterexamples of Type Classes*](https://blog.functorial.com/posts/2015-12-06-Counterexamples.html) commentary as a proper first track.
 
-## What's coming
+PRs to add commentary are welcome — see *Commentary* above for the markdown format.
 
-- **Topo sort** of the full 50-module prelude, derived from the import graph at build time (`Data.Graph.topologicalSort`)
-- **Top index** as a text tree (shared-prefix elision) with anchors into each module
-- **Marginalia accent colours** keyed by top-level namespace (`Control` / `Data` / `Record` / `Type`)
-- **Minard-style topographic beeswarm** of the same dependency graph, prefacing the book
-- **Cloudflare Pages** deploy
+## Acknowledgements
+
+- The PureScript community for the `prelude` package itself, which is the spine of this book.
+- Phil Freeman, whose *Counterexamples of Type Classes* essay was the catalyst for the swappable-tracks design.

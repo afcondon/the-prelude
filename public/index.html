@@ -13,5 +13,127 @@
 <body>
   <main id="book"></main>
   <script type="module" src="bundle.js"></script>
+  <script>
+    /* Scroll/visibility behavior for the beeswarm sidebar.
+     *
+     * Two effects:
+     *
+     * 1. Toggle `.scrolled` on the beeswarm once the reader has moved
+     *    past the title block. In `.scrolled` mode the CSS desaturates
+     *    all bubbles except the active one — colour pollution drops,
+     *    the bubble becomes a "you are here".
+     *
+     * 2. Track which `.book-module` is most visible via
+     *    IntersectionObserver. The bubble with the matching module name
+     *    gets `.active`. We pick the one with the highest intersection
+     *    ratio currently in view, breaking ties by topmost.
+     *
+     * The PureScript bundle takes a moment to render — wait for it
+     * before wiring observers, since `.book-module` elements don't
+     * exist yet at DOMContentLoaded.                                    */
+    function wireBeeswarm() {
+      const beeswarm = document.querySelector("#beeswarm");
+      const modules = document.querySelectorAll(".book-module");
+      if (!beeswarm || modules.length === 0) {
+        // PureScript hasn't rendered yet — try again shortly.
+        setTimeout(wireBeeswarm, 100);
+        return;
+      }
+
+      // (1) scroll threshold — fade non-active bubbles after one viewport
+      const threshold = window.innerHeight * 0.6;
+      function onScroll() {
+        if (window.scrollY > threshold) beeswarm.classList.add("scrolled");
+        else                            beeswarm.classList.remove("scrolled");
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // (2) intersection observer — most-visible module wins .active
+      const visible = new Map();   // moduleName → ratio
+      const obs = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          const name = e.target.getAttribute("data-module");
+          if (!name) continue;
+          if (e.isIntersecting) visible.set(name, e.intersectionRatio);
+          else                  visible.delete(name);
+        }
+        // Pick the most-visible module, falling back to topmost-still-visible.
+        let bestName = null, bestRatio = -1;
+        for (const [name, ratio] of visible) {
+          if (ratio > bestRatio) { bestName = name; bestRatio = ratio; }
+        }
+        // Update bubble active state
+        document.querySelectorAll("#beeswarm circle.bubble").forEach(c => {
+          c.classList.toggle("active", c.getAttribute("data-module") === bestName);
+        });
+      }, {
+        // multiple thresholds so we get smooth ratio updates as modules
+        // enter/leave the viewport
+        threshold: [0, 0.25, 0.5, 0.75, 1.0],
+      });
+      modules.forEach(m => obs.observe(m));
+
+      // (3) click bubble → scroll to module
+      document.querySelectorAll("#beeswarm circle.bubble").forEach(c => {
+        c.addEventListener("click", () => {
+          const name = c.getAttribute("data-module");
+          const target = document.querySelector(
+            '.book-module[data-module="' + CSS.escape(name) + '"]');
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+    wireBeeswarm();
+
+    /* Commentary panels — wire chip → panel toggling.
+     *
+     * Each row that has commentary holds two structures: a `.note-stack`
+     * of chip buttons in the right margin, and one `.commentary-panel`
+     * per chip in the middle column. Chips are paired with panels via
+     * `data-panel` matching the panel's id. Clicking a chip:
+     *   - hides any other panel currently open in the same row
+     *   - toggles the matched panel's `hidden` attribute
+     *   - reflects active state on the chip via `.expanded`
+     * The panel's close button just hides the panel.                    */
+    function wireCommentary() {
+      const cards = document.querySelectorAll(".note-card");
+      if (cards.length === 0) {
+        // PureScript hasn't rendered yet — try again shortly.
+        setTimeout(wireCommentary, 100);
+        return;
+      }
+      cards.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const panelId = btn.getAttribute("data-panel");
+          const panel = document.getElementById(panelId);
+          if (!panel) return;
+          const row = btn.closest(".row");
+          // Close all sibling panels and clear sibling chip state.
+          row.querySelectorAll(".commentary-panel").forEach(p => {
+            if (p !== panel) p.hidden = true;
+          });
+          row.querySelectorAll(".note-card").forEach(b => {
+            if (b !== btn) b.classList.remove("expanded");
+          });
+          // Toggle the chosen panel.
+          const willOpen = panel.hidden;
+          panel.hidden = !willOpen;
+          btn.classList.toggle("expanded", willOpen);
+        });
+      });
+      document.querySelectorAll(".commentary-close").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const panel = btn.closest(".commentary-panel");
+          if (!panel) return;
+          panel.hidden = true;
+          const row = panel.closest(".row");
+          if (row) row.querySelectorAll(".note-card.expanded")
+                      .forEach(c => c.classList.remove("expanded"));
+        });
+      });
+    }
+    wireCommentary();
+  </script>
 </body>
 </html>
