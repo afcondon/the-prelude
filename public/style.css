@@ -242,7 +242,8 @@ main#book {
  * to the margin colour — the gutter label already names the block kind.
  * Same treatment the imports column gives its `import` keyword. */
 .class-head .kw,
-.kind-instance > .name .kw {
+.row > .name .kw,
+.decl-kind-sig .kw {
   color: var(--margin);
   font-weight: 400;
 }
@@ -382,13 +383,57 @@ main#book {
 /* Fixity rows: each declared operator is its own nested subgrid line so
  * the alias sits in the name column like any other declaration; the
  * fixity machinery (infixr 9, as) is quieted to the margin colour. */
-.row.kind-operator > .fixity-line {
+.row.kind-operator > .fixity-line,
+.row > .decl-kind-sig {
   display: grid;
   grid-template-columns: subgrid;
   grid-column: name / notes;
   align-items: baseline;
 }
 .fixity-line .kw { color: var(--margin); }
+
+/* ---- Data / newtype declarations — constructor stack. Each .ctor-line
+ * is a nested subgrid row spanning name/notes, so the `=` and `|`
+ * separators sit in the shared [colon] track and align with every `::`
+ * in the document. The lever-frame look. (Ported from specimen's
+ * stylesheet — the two sheets had drifted.)                            */
+
+.row.kind-data > .ctor-line,
+.row.kind-type > .ctor-line {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: name / notes;
+  align-items: baseline;
+}
+
+.ctor-line > .ctor-sep,
+.ctor-line > .ctor-body {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ctor-line > .ctor-sep {
+  grid-column: colon;
+  color: var(--margin);
+}
+
+.ctor-line > .ctor-body {
+  grid-column: type;
+  color: var(--ink);
+}
+
+.ctor-body .ctor-name { font-weight: 500; }
+.ctor-body .ctor-args { color: var(--soft-ink); }
+
+.ctor-body .ctor-comment {
+  color: var(--margin);
+  font-style: italic;
+  font-size: 0.8rem;
+  margin-left: 2ch;
+}
+
+.row.kind-data > .label { color: var(--accent); }
 
 /* Consecutive instances read as one series — a wall of near-identical
  * rows gets tight leading; hairlines stay so the rows remain countable. */
