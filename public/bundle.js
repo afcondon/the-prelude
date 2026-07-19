@@ -81,9 +81,9 @@
     return map(dictFunctor)($$const(unit));
   };
   var voidRight = function(dictFunctor) {
-    var map19 = map(dictFunctor);
+    var map110 = map(dictFunctor);
     return function(x3) {
-      return map19($$const(x3));
+      return map110($$const(x3));
     };
   };
   var functorArray = {
@@ -103,10 +103,10 @@
   };
   var applySecond = function(dictApply) {
     var apply1 = apply(dictApply);
-    var map19 = map(dictApply.Functor0());
+    var map20 = map(dictApply.Functor0());
     return function(a) {
       return function(b) {
-        return apply1(map19($$const(identity2))(a))(b);
+        return apply1(map20($$const(identity2))(a))(b);
       };
     };
   };
@@ -226,11 +226,11 @@
 
   // output/Data.Ord/foreign.js
   var unsafeCompareImpl = function(lt) {
-    return function(eq4) {
+    return function(eq5) {
       return function(gt) {
         return function(x3) {
           return function(y3) {
-            return x3 < y3 ? lt : x3 === y3 ? eq4 : gt;
+            return x3 < y3 ? lt : x3 === y3 ? eq5 : gt;
           };
         };
       };
@@ -561,7 +561,7 @@
     };
   };
   var eqMaybe = function(dictEq) {
-    var eq4 = eq(dictEq);
+    var eq5 = eq(dictEq);
     return {
       eq: function(x3) {
         return function(y3) {
@@ -570,7 +570,7 @@
           }
           ;
           if (x3 instanceof Just && y3 instanceof Just) {
-            return eq4(x3.value0)(y3.value0);
+            return eq5(x3.value0)(y3.value0);
           }
           ;
           return false;
@@ -813,10 +813,10 @@
   var $$try = function(dictMonadError) {
     var catchError1 = catchError(dictMonadError);
     var Monad0 = dictMonadError.MonadThrow0().Monad0();
-    var map19 = map(Monad0.Bind1().Apply0().Functor0());
+    var map20 = map(Monad0.Bind1().Apply0().Functor0());
     var pure14 = pure(Monad0.Applicative0());
     return function(a) {
-      return catchError1(map19(Right.create)(a))(function($52) {
+      return catchError1(map20(Right.create)(a))(function($52) {
         return pure14(Left.create($52));
       });
     };
@@ -1016,13 +1016,13 @@
     return v.value0;
   };
   var eqTuple = function(dictEq) {
-    var eq4 = eq(dictEq);
+    var eq5 = eq(dictEq);
     return function(dictEq1) {
-      var eq13 = eq(dictEq1);
+      var eq12 = eq(dictEq1);
       return {
         eq: function(x3) {
           return function(y3) {
-            return eq4(x3.value0)(y3.value0) && eq13(x3.value1)(y3.value1);
+            return eq5(x3.value0)(y3.value0) && eq12(x3.value1)(y3.value1);
           };
         }
       };
@@ -1081,10 +1081,10 @@
     };
   };
   var functorExceptT = function(dictFunctor) {
-    var map19 = map(dictFunctor);
+    var map110 = map(dictFunctor);
     return {
       map: function(f) {
-        return mapExceptT(map19(map3(f)));
+        return mapExceptT(map110(map3(f)));
       }
     };
   };
@@ -1364,7 +1364,7 @@
       };
     }
     return function(apply3) {
-      return function(map19) {
+      return function(map20) {
         return function(pure14) {
           return function(f) {
             return function(array) {
@@ -1373,14 +1373,14 @@
                   case 0:
                     return pure14([]);
                   case 1:
-                    return map19(array1)(f(array[bot]));
+                    return map20(array1)(f(array[bot]));
                   case 2:
-                    return apply3(map19(array2)(f(array[bot])))(f(array[bot + 1]));
+                    return apply3(map20(array2)(f(array[bot])))(f(array[bot + 1]));
                   case 3:
-                    return apply3(apply3(map19(array3)(f(array[bot])))(f(array[bot + 1])))(f(array[bot + 2]));
+                    return apply3(apply3(map20(array3)(f(array[bot])))(f(array[bot + 1])))(f(array[bot + 2]));
                   default:
                     var pivot = bot + Math.floor((top2 - bot) / 4) * 2;
-                    return apply3(map19(concat2)(go2(bot, pivot)))(go2(pivot, top2));
+                    return apply3(map20(concat2)(go2(bot, pivot)))(go2(pivot, top2));
                 }
               }
               return go2(0, array.length);
@@ -1567,6 +1567,16 @@
   var filterImpl = function(f, xs) {
     return xs.filter(f);
   };
+  var scanlImpl = function(f, b, xs) {
+    var len = xs.length;
+    var acc = b;
+    var out = new Array(len);
+    for (var i = 0; i < len; i++) {
+      acc = f(acc)(xs[i]);
+      out[i] = acc;
+    }
+    return out;
+  };
   var sortByImpl = /* @__PURE__ */ (function() {
     function mergeFromTo(compare3, fromOrdering, xs1, xs2, from3, to) {
       var mid;
@@ -1618,6 +1628,13 @@
       if (p(xs[i])) return true;
     }
     return false;
+  };
+  var allImpl = function(p, xs) {
+    var len = xs.length;
+    for (var i = 0; i < len; i++) {
+      if (!p(xs[i])) return false;
+    }
+    return true;
   };
   var unsafeIndexImpl = function(xs, n) {
     return xs[n];
@@ -1858,6 +1875,7 @@
   var singleton2 = function(a) {
     return [a];
   };
+  var scanl = /* @__PURE__ */ runFn3(scanlImpl);
   var replicate = /* @__PURE__ */ runFn2(replicateImpl);
   var $$null = function(xs) {
     return length(xs) === 0;
@@ -2055,6 +2073,7 @@
   };
   var catMaybes = /* @__PURE__ */ mapMaybe(/* @__PURE__ */ identity(categoryFn));
   var any2 = /* @__PURE__ */ runFn2(anyImpl);
+  var all2 = /* @__PURE__ */ runFn2(allImpl);
 
   // output/Data.FoldableWithIndex/index.js
   var foldr8 = /* @__PURE__ */ foldr(foldableArray);
@@ -3357,6 +3376,16 @@
       };
     };
   };
+  var _lastIndexOf = function(just) {
+    return function(nothing) {
+      return function(x3) {
+        return function(s) {
+          var i = s.lastIndexOf(x3);
+          return i === -1 ? nothing : just(i);
+        };
+      };
+    };
+  };
   var take2 = function(n) {
     return function(s) {
       return s.substr(0, n);
@@ -3382,6 +3411,17 @@
   };
 
   // output/Data.String.CodeUnits/index.js
+  var stripSuffix = function(v) {
+    return function(str) {
+      var v1 = splitAt(length2(str) - length2(v) | 0)(str);
+      var $14 = v1.after === v;
+      if ($14) {
+        return new Just(v1.before);
+      }
+      ;
+      return Nothing.value;
+    };
+  };
   var stripPrefix = function(v) {
     return function(str) {
       var v1 = splitAt(length2(v))(str);
@@ -3393,6 +3433,9 @@
       return Nothing.value;
     };
   };
+  var lastIndexOf = /* @__PURE__ */ (function() {
+    return _lastIndexOf(Just.create)(Nothing.value);
+  })();
   var indexOf = /* @__PURE__ */ (function() {
     return _indexOf(Just.create)(Nothing.value);
   })();
@@ -4757,6 +4800,13 @@
   var length3 = function($74) {
     return length(toCodePointArray($74));
   };
+  var lastIndexOf2 = function(p) {
+    return function(s) {
+      return map6(function(i) {
+        return length3(take2(i)(s));
+      })(lastIndexOf(p)(s));
+    };
+  };
   var indexOf2 = function(p) {
     return function(s) {
       return map6(function(i) {
@@ -4850,11 +4900,12 @@
 
   // output/Specimen.Block/index.js
   var sort2 = /* @__PURE__ */ sort(ordInt);
-  var append2 = /* @__PURE__ */ append(semigroupArray);
   var bind2 = /* @__PURE__ */ bind(bindMaybe);
-  var map7 = /* @__PURE__ */ map(functorArray);
-  var identity6 = /* @__PURE__ */ identity(categoryFn);
+  var append2 = /* @__PURE__ */ append(semigroupArray);
   var pure3 = /* @__PURE__ */ pure(applicativeMaybe);
+  var map7 = /* @__PURE__ */ map(functorMaybe);
+  var map12 = /* @__PURE__ */ map(functorArray);
+  var identity6 = /* @__PURE__ */ identity(categoryFn);
   var BHeader = /* @__PURE__ */ (function() {
     function BHeader2(value0) {
       this.value0 = value0;
@@ -4915,6 +4966,56 @@
     };
     return BValue2;
   })();
+  var BData = /* @__PURE__ */ (function() {
+    function BData2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    BData2.create = function(value0) {
+      return new BData2(value0);
+    };
+    return BData2;
+  })();
+  var BTypeAlias = /* @__PURE__ */ (function() {
+    function BTypeAlias2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    BTypeAlias2.create = function(value0) {
+      return new BTypeAlias2(value0);
+    };
+    return BTypeAlias2;
+  })();
+  var BFixity = /* @__PURE__ */ (function() {
+    function BFixity2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    BFixity2.create = function(value0) {
+      return new BFixity2(value0);
+    };
+    return BFixity2;
+  })();
+  var BRole = /* @__PURE__ */ (function() {
+    function BRole2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    BRole2.create = function(value0) {
+      return new BRole2(value0);
+    };
+    return BRole2;
+  })();
+  var BSection = /* @__PURE__ */ (function() {
+    function BSection2(value0) {
+      this.value0 = value0;
+    }
+    ;
+    BSection2.create = function(value0) {
+      return new BSection2(value0);
+    };
+    return BSection2;
+  })();
   var BRaw = /* @__PURE__ */ (function() {
     function BRaw2(value0) {
       this.value0 = value0;
@@ -4939,7 +5040,7 @@
         return s;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 297, column 6 - line 299, column 17): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 553, column 6 - line 555, column 17): " + [v.constructor.name]);
     };
   };
   var stripLeadingDoubleColon = function(s) {
@@ -4958,10 +5059,10 @@
         return s;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 258, column 14 - line 260, column 19): " + [v1.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 514, column 14 - line 516, column 19): " + [v1.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Block (line 256, column 29 - line 260, column 19): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Block (line 512, column 29 - line 516, column 19): " + [v.constructor.name]);
   };
   var startsWith = function(p) {
     return function(s) {
@@ -4974,7 +5075,7 @@
         return false;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 289, column 18 - line 291, column 19): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 545, column 18 - line 547, column 19): " + [v.constructor.name]);
     };
   };
   var splitTopLevel = function(delim) {
@@ -5023,13 +5124,13 @@
                     return;
                   }
                   ;
-                  throw new Error("Failed pattern match at Specimen.Block (line 330, column 1 - line 330, column 48): " + [v.constructor.name]);
+                  throw new Error("Failed pattern match at Specimen.Block (line 586, column 1 - line 586, column 48): " + [v.constructor.name]);
                 };
                 if (v instanceof Just) {
-                  var $69 = v.value0.head === delim;
-                  if ($69) {
-                    var $70 = depth === 0;
-                    if ($70) {
+                  var $92 = v.value0.head === delim;
+                  if ($92) {
+                    var $93 = depth === 0;
+                    if ($93) {
                       $tco_var_acc = snoc(acc)(trim(fromCharArray(cur)));
                       $tco_var_cur = [];
                       $tco_var_depth = 0;
@@ -5058,12 +5159,114 @@
       return go2([])([])(0)(toCharArray(s));
     };
   };
+  var splitComment = function(l) {
+    var v = indexOf2("--")(l);
+    if (v instanceof Just && v.value0 > 0) {
+      return {
+        code: trim(take3(v.value0)(l)),
+        comment: new Just(trim(drop3(v.value0 + 2 | 0)(l)))
+      };
+    }
+    ;
+    return {
+      code: trim(l),
+      comment: Nothing.value
+    };
+  };
   var peelComments = function(chunk) {
     var isCommentLine = function(l) {
       return startsWith("--")(trim(l));
     };
     var v = span(isCommentLine)(chunk);
     return new Tuple(v.init, v.rest);
+  };
+  var parseTypeAliasDecl = function(rest) {
+    return function(marginalia) {
+      return bind2(head(rest))(function(first) {
+        return bind2(stripPrefix("type ")(trim(first)))(function(afterKw) {
+          return bind2((function() {
+            var v = indexOf2(" = ")(afterKw);
+            if (v instanceof Just) {
+              return new Just({
+                name: take3(v.value0)(afterKw),
+                inline: trim(drop3(v.value0 + 3 | 0)(afterKw))
+              });
+            }
+            ;
+            if (v instanceof Nothing) {
+              var v1 = stripSuffix(" =")(trim(afterKw));
+              if (v1 instanceof Just) {
+                return new Just({
+                  name: v1.value0,
+                  inline: ""
+                });
+              }
+              ;
+              if (v1 instanceof Nothing) {
+                return Nothing.value;
+              }
+              ;
+              throw new Error("Failed pattern match at Specimen.Block (line 357, column 16 - line 359, column 25): " + [v1.constructor.name]);
+            }
+            ;
+            throw new Error("Failed pattern match at Specimen.Block (line 353, column 12 - line 359, column 25): " + [v.constructor.name]);
+          })())(function(split3) {
+            var rhs = append2((function() {
+              var $106 = split3.inline === "";
+              if ($106) {
+                return [];
+              }
+              ;
+              return [split3.inline];
+            })())(drop(1)(rest));
+            var $107 = $$null(rhs);
+            if ($107) {
+              return Nothing.value;
+            }
+            ;
+            return pure3({
+              name: trim(split3.name),
+              rhs,
+              kindSig: Nothing.value,
+              marginalia
+            });
+          });
+        });
+      });
+    };
+  };
+  var parseRoleLine = function(l) {
+    var v = stripPrefix("type role ")(trim(l));
+    if (v instanceof Just) {
+      var v1 = indexOf2(" ")(v.value0);
+      if (v1 instanceof Just) {
+        return {
+          name: take3(v1.value0)(v.value0),
+          roles: trim(drop3(v1.value0)(v.value0)),
+          code: l
+        };
+      }
+      ;
+      if (v1 instanceof Nothing) {
+        return {
+          name: v.value0,
+          roles: "",
+          code: l
+        };
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Block (line 207, column 17 - line 209, column 51): " + [v1.constructor.name]);
+    }
+    ;
+    if (v instanceof Nothing) {
+      return {
+        name: trim(l),
+        roles: "",
+        code: l
+      };
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Block (line 206, column 19 - line 210, column 57): " + [v.constructor.name]);
   };
   var parseForeign = function(isType) {
     return function(raw) {
@@ -5085,7 +5288,7 @@
             return raw;
           }
           ;
-          throw new Error("Failed pattern match at Specimen.Block (line 109, column 13 - line 111, column 21): " + [v2.constructor.name]);
+          throw new Error("Failed pattern match at Specimen.Block (line 219, column 13 - line 221, column 21): " + [v2.constructor.name]);
         })();
         var v = indexOf2(" :: ")(after);
         if (v instanceof Just) {
@@ -5106,9 +5309,27 @@
           };
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 112, column 6 - line 119, column 72): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 222, column 6 - line 229, column 72): " + [v.constructor.name]);
       };
     };
+  };
+  var parseFixityLine = function(l) {
+    var v = lastIndexOf2(" as ")(l);
+    if (v instanceof Just) {
+      return {
+        alias: trim(drop3(v.value0 + 4 | 0)(l)),
+        code: l
+      };
+    }
+    ;
+    if (v instanceof Nothing) {
+      return {
+        alias: trim(l),
+        code: l
+      };
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Block (line 201, column 21 - line 203, column 47): " + [v.constructor.name]);
   };
   var mergeImports = /* @__PURE__ */ (function() {
     var takeImports = function($copy_a) {
@@ -5163,7 +5384,7 @@
             return;
           }
           ;
-          throw new Error("Failed pattern match at Specimen.Block (line 275, column 15 - line 280, column 57): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Specimen.Block (line 531, column 15 - line 536, column 57): " + [v.constructor.name]);
         }
         ;
         while (!$tco_done1) {
@@ -5175,6 +5396,52 @@
     };
     return go2([]);
   })();
+  var isKindSigRhs = function(s) {
+    return contains(" :: ")(s) && (!contains(" = ")(s) && (function() {
+      var v = stripSuffix(" =")(s);
+      if (v instanceof Just) {
+        return false;
+      }
+      ;
+      if (v instanceof Nothing) {
+        return true;
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Block (line 241, column 8 - line 243, column 25): " + [v.constructor.name]);
+    })());
+  };
+  var parseTypeAlias = function(rest) {
+    return function(marginalia) {
+      return bind2(head(rest))(function(first) {
+        return bind2(stripPrefix("type ")(trim(first)))(function(afterKw0) {
+          var $137 = isKindSigRhs(afterKw0);
+          if ($137) {
+            var remaining = drop(1)(rest);
+            var $138 = $$null(remaining);
+            if ($138) {
+              return pure3({
+                name: trim(takeBefore([" :: "])(afterKw0)),
+                rhs: [],
+                kindSig: new Just(trim(first)),
+                marginalia
+              });
+            }
+            ;
+            return map7(function(v) {
+              return {
+                marginalia: v.marginalia,
+                name: v.name,
+                rhs: v.rhs,
+                kindSig: new Just(trim(first))
+              };
+            })(parseTypeAliasDecl(remaining)(marginalia));
+          }
+          ;
+          return parseTypeAliasDecl(rest)(marginalia);
+        });
+      });
+    };
+  };
   var isIndented = function(line) {
     var v = stripPrefix(" ")(line);
     if (v instanceof Just) {
@@ -5191,10 +5458,13 @@
         return false;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 265, column 14 - line 267, column 21): " + [v1.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 521, column 14 - line 523, column 21): " + [v1.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Block (line 263, column 19 - line 267, column 21): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Block (line 519, column 19 - line 523, column 21): " + [v.constructor.name]);
+  };
+  var isFixityLine = function(l) {
+    return startsWith("infixl ")(l) || (startsWith("infixr ")(l) || startsWith("infix ")(l));
   };
   var isBlank = function(line) {
     return trim(line) === "";
@@ -5213,21 +5483,21 @@
         return false;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 247, column 19 - line 249, column 21): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 503, column 19 - line 505, column 21): " + [v.constructor.name]);
     };
     return bind2(head(lines))(function(first) {
       var name15 = trim(first);
-      var $104 = !isBareIdent(name15);
-      if ($104) {
+      var $145 = !isBareIdent(name15);
+      if ($145) {
         return Nothing.value;
       }
       ;
       var rest = drop(1)(lines);
       var v = span(isIndented)(rest);
-      var joined = trim(joinWith(" ")(map7(trim)(v.init)));
+      var joined = trim(joinWith(" ")(map12(trim)(v.init)));
       var sig = stripLeadingDoubleColon(joined);
-      var $106 = any2(containsSig)(v.init) && sig !== "";
-      if ($106) {
+      var $147 = any2(containsSig)(v.init) && sig !== "";
+      if ($147) {
         return new Just({
           name: name15,
           sig: new Just(sig),
@@ -5278,21 +5548,21 @@
             return Nothing.value;
           }
           ;
-          throw new Error("Failed pattern match at Specimen.Block (line 217, column 11 - line 223, column 31): " + [v3.constructor.name]);
+          throw new Error("Failed pattern match at Specimen.Block (line 473, column 11 - line 479, column 31): " + [v3.constructor.name]);
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 214, column 18 - line 223, column 31): " + [v2.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 470, column 18 - line 479, column 31): " + [v2.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 207, column 5 - line 223, column 31): " + [v1.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 463, column 5 - line 479, column 31): " + [v1.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Block (line 203, column 20 - line 223, column 31): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Block (line 459, column 20 - line 479, column 31): " + [v.constructor.name]);
   };
   var groupChunks = function(lines) {
     var nextNonBlankIsIndented = function(xs) {
-      var v = find2(function($160) {
-        return !isBlank($160);
+      var v = find2(function($231) {
+        return !isBlank($231);
       })(xs);
       if (v instanceof Just) {
         return isIndented(v.value0);
@@ -5302,7 +5572,7 @@
         return false;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 74, column 31 - line 76, column 21): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 151, column 31 - line 153, column 21): " + [v.constructor.name]);
     };
     var go2 = function($copy_acc) {
       return function($copy_cur) {
@@ -5314,8 +5584,8 @@
           function $tco_loop(acc, cur, xs) {
             var v = uncons(xs);
             if (v instanceof Nothing) {
-              var $120 = $$null(cur);
-              if ($120) {
+              var $161 = $$null(cur);
+              if ($161) {
                 $tco_done = true;
                 return acc;
               }
@@ -5326,16 +5596,16 @@
             ;
             if (v instanceof Just) {
               if (isBlank(v.value0.head)) {
-                var $121 = $$null(cur);
-                if ($121) {
+                var $162 = $$null(cur);
+                if ($162) {
                   $tco_var_acc = acc;
                   $tco_var_cur = [];
                   $copy_xs = v.value0.tail;
                   return;
                 }
                 ;
-                var $122 = nextNonBlankIsIndented(v.value0.tail);
-                if ($122) {
+                var $163 = nextNonBlankIsIndented(v.value0.tail);
+                if ($163) {
                   $tco_var_acc = acc;
                   $tco_var_cur = snoc(cur)(v.value0.head);
                   $copy_xs = v.value0.tail;
@@ -5357,7 +5627,7 @@
               ;
             }
             ;
-            throw new Error("Failed pattern match at Specimen.Block (line 62, column 19 - line 72, column 55): " + [v.constructor.name]);
+            throw new Error("Failed pattern match at Specimen.Block (line 139, column 19 - line 149, column 55): " + [v.constructor.name]);
           }
           ;
           while (!$tco_done) {
@@ -5373,12 +5643,191 @@
   var firstJust = function(xs) {
     return head(mapMaybe(identity6)(xs));
   };
+  var parseDataDecl = function(isNewtype) {
+    return function(rest) {
+      return function(marginalia) {
+        return bind2(head(rest))(function(first) {
+          var kw = (function() {
+            if (isNewtype) {
+              return "newtype ";
+            }
+            ;
+            return "data ";
+          })();
+          return bind2(stripPrefix(kw)(trim(first)))(function(afterKw) {
+            var tailLines = drop(1)(rest);
+            var payloadMode = any2(function(l) {
+              return startsWith("{")(trim(l));
+            })(tailLines);
+            var line1 = splitComment(afterKw);
+            var headSplit = (function() {
+              var v = indexOf2(" = ")(line1.code);
+              if (v instanceof Just) {
+                return {
+                  name: take3(v.value0)(line1.code),
+                  rhs1: trim(drop3(v.value0 + 3 | 0)(line1.code))
+                };
+              }
+              ;
+              if (v instanceof Nothing) {
+                var v1 = stripSuffix(" =")(line1.code);
+                if (v1 instanceof Just) {
+                  return {
+                    name: v1.value0,
+                    rhs1: ""
+                  };
+                }
+                ;
+                if (v1 instanceof Nothing) {
+                  return {
+                    name: line1.code,
+                    rhs1: ""
+                  };
+                }
+                ;
+                throw new Error("Failed pattern match at Specimen.Block (line 280, column 18 - line 282, column 50): " + [v1.constructor.name]);
+              }
+              ;
+              throw new Error("Failed pattern match at Specimen.Block (line 276, column 17 - line 282, column 50): " + [v.constructor.name]);
+            })();
+            var ctorOf = function(code) {
+              return function(comment) {
+                var v = indexOf2(" ")(code);
+                if (v instanceof Just) {
+                  return {
+                    name: take3(v.value0)(code),
+                    args: trim(drop3(v.value0)(code)),
+                    comment
+                  };
+                }
+                ;
+                if (v instanceof Nothing) {
+                  return {
+                    name: code,
+                    args: "",
+                    comment
+                  };
+                }
+                ;
+                throw new Error("Failed pattern match at Specimen.Block (line 284, column 27 - line 289, column 51): " + [v.constructor.name]);
+              };
+            };
+            var fromLine = function(l) {
+              var s = splitComment(l);
+              var code = fromMaybe(s.code)(firstJust([stripPrefix("= ")(s.code), stripPrefix("| ")(s.code)]));
+              var $174 = code === "";
+              if ($174) {
+                return Nothing.value;
+              }
+              ;
+              return new Just(ctorOf(code)(s.comment));
+            };
+            var inlineCtors = mapWithIndex2(function(ix) {
+              return function(seg) {
+                return ctorOf(seg)((function() {
+                  var $175 = ix === 0;
+                  if ($175) {
+                    return line1.comment;
+                  }
+                  ;
+                  return Nothing.value;
+                })());
+              };
+            })(filter(function(v) {
+              return v !== "";
+            })(splitTopLevel("|")(headSplit.rhs1)));
+            if (payloadMode) {
+              return pure3({
+                isNewtype,
+                name: trim(headSplit.name),
+                ctors: (function() {
+                  var $177 = headSplit.rhs1 === "";
+                  if ($177) {
+                    return [];
+                  }
+                  ;
+                  return [{
+                    name: headSplit.rhs1,
+                    args: "",
+                    comment: line1.comment
+                  }];
+                })(),
+                payload: tailLines,
+                kindSig: Nothing.value,
+                marginalia
+              });
+            }
+            ;
+            var ctors = append2(inlineCtors)(mapMaybe(fromLine)(tailLines));
+            var $178 = $$null(ctors) && !$$null(tailLines);
+            if ($178) {
+              return Nothing.value;
+            }
+            ;
+            return pure3({
+              isNewtype,
+              name: trim(headSplit.name),
+              ctors,
+              payload: [],
+              kindSig: Nothing.value,
+              marginalia
+            });
+          });
+        });
+      };
+    };
+  };
+  var parseData = function(isNewtype) {
+    return function(rest) {
+      return function(marginalia) {
+        return bind2(head(rest))(function(first) {
+          var kw = (function() {
+            if (isNewtype) {
+              return "newtype ";
+            }
+            ;
+            return "data ";
+          })();
+          return bind2(stripPrefix(kw)(trim(first)))(function(afterKw) {
+            var $180 = isKindSigRhs(afterKw);
+            if ($180) {
+              var remaining = drop(1)(rest);
+              var $181 = $$null(remaining);
+              if ($181) {
+                return pure3({
+                  isNewtype,
+                  name: trim(takeBefore([" :: "])(afterKw)),
+                  ctors: [],
+                  payload: [],
+                  kindSig: new Just(trim(first)),
+                  marginalia
+                });
+              }
+              ;
+              return map7(function(v) {
+                return {
+                  ctors: v.ctors,
+                  isNewtype: v.isNewtype,
+                  marginalia: v.marginalia,
+                  name: v.name,
+                  payload: v.payload,
+                  kindSig: new Just(trim(first))
+                };
+              })(parseDataDecl(isNewtype)(remaining)(marginalia));
+            }
+            ;
+            return parseDataDecl(isNewtype)(rest)(marginalia);
+          });
+        });
+      };
+    };
+  };
   var stripDocPrefix = /* @__PURE__ */ (function() {
     var step2 = function(l) {
       var t = trim(l);
       return fromMaybe(t)(firstJust([stripPrefix("-- | ")(t), stripPrefix("-- |")(t), stripPrefix("-- ")(t), stripPrefix("--")(t), new Just(t)]));
     };
-    return map7(step2);
+    return map12(step2);
   })();
   var findMatching = function($copy_close) {
     return function($copy_open) {
@@ -5429,13 +5878,13 @@
                   ;
                 }
                 ;
-                throw new Error("Failed pattern match at Specimen.Block (line 318, column 1 - line 318, column 70): " + [v.constructor.name]);
+                throw new Error("Failed pattern match at Specimen.Block (line 574, column 1 - line 574, column 70): " + [v.constructor.name]);
               };
               if (v instanceof Just) {
-                var $130 = v.value0 === close2;
-                if ($130) {
-                  var $131 = depth === 1;
-                  if ($131) {
+                var $186 = v.value0 === close2;
+                if ($186) {
+                  var $187 = depth === 1;
+                  if ($187) {
                     $tco_done = true;
                     return new Just(i);
                   }
@@ -5475,7 +5924,7 @@
     };
   };
   var parseHeader = function(lines) {
-    var joined = joinWith(" ")(map7(trim)(lines));
+    var joined = joinWith(" ")(map12(trim)(lines));
     var afterModule = fromMaybe(joined)(stripPrefix("module ")(joined));
     var exports = (function() {
       var v = sliceBalanced("(")(")")(afterModule);
@@ -5489,12 +5938,13 @@
         })(splitTopLevel(",")(v.value0));
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Block (line 154, column 15 - line 157, column 41): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Block (line 410, column 15 - line 413, column 41): " + [v.constructor.name]);
     })();
     var name15 = trim(takeBefore([" ", "("])(afterModule));
     return {
       name: name15,
-      exports
+      exports,
+      doc: []
     };
   };
   var sliceBalancedSpan = function(open) {
@@ -5517,7 +5967,7 @@
           return new Tuple(false, rest);
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 166, column 31 - line 168, column 36): " + [v12.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 422, column 31 - line 424, column 36): " + [v12.constructor.name]);
       })();
       var openIdx = indexOf("(")(v.value1);
       var items = sliceBalanced("(")(")")(v.value1);
@@ -5530,7 +5980,7 @@
           return v.value1;
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 171, column 21 - line 173, column 25): " + [openIdx.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 427, column 21 - line 429, column 25): " + [openIdx.constructor.name]);
       })();
       var afterParen = (function() {
         if (openIdx instanceof Just) {
@@ -5544,14 +5994,14 @@
             return "";
           }
           ;
-          throw new Error("Failed pattern match at Specimen.Block (line 177, column 14 - line 179, column 30): " + [v12.constructor.name]);
+          throw new Error("Failed pattern match at Specimen.Block (line 433, column 14 - line 435, column 30): " + [v12.constructor.name]);
         }
         ;
         if (openIdx instanceof Nothing) {
           return "";
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 174, column 20 - line 180, column 22): " + [openIdx.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 430, column 20 - line 436, column 22): " + [openIdx.constructor.name]);
       })();
       var v1 = (function() {
         var v2 = indexOf2(" as ")(beforeParen);
@@ -5563,7 +6013,7 @@
           return new Tuple(beforeParen, Nothing.value);
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 181, column 39 - line 184, column 45): " + [v2.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 437, column 39 - line 440, column 45): " + [v2.constructor.name]);
       })();
       var aliasFromAfter = (function() {
         var v2 = indexOf2(" as ")(afterParen);
@@ -5575,7 +6025,7 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 185, column 24 - line 187, column 27): " + [v2.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 441, column 24 - line 443, column 27): " + [v2.constructor.name]);
       })();
       var alias = firstJust([v1.value1, aliasFromAfter, Nothing.value]);
       return pure3({
@@ -5591,7 +6041,7 @@
     var marginalia = stripDocPrefix(v.value0);
     var v1 = head(v.value1);
     if (v1 instanceof Nothing) {
-      return new BRaw(chunk);
+      return new BSection(chunk);
     }
     ;
     if (v1 instanceof Just) {
@@ -5611,6 +6061,49 @@
         return new BForeign(parseForeign(false)(v1.value0)(marginalia));
       }
       ;
+      if (startsWith("data ")(v1.value0)) {
+        var v2 = parseData(false)(v.value1)(marginalia);
+        if (v2 instanceof Just) {
+          return new BData(v2.value0);
+        }
+        ;
+        if (v2 instanceof Nothing) {
+          return new BRaw(chunk);
+        }
+        ;
+        throw new Error("Failed pattern match at Specimen.Block (line 173, column 53 - line 175, column 32): " + [v2.constructor.name]);
+      }
+      ;
+      if (startsWith("newtype ")(v1.value0)) {
+        var v2 = parseData(true)(v.value1)(marginalia);
+        if (v2 instanceof Just) {
+          return new BData(v2.value0);
+        }
+        ;
+        if (v2 instanceof Nothing) {
+          return new BRaw(chunk);
+        }
+        ;
+        throw new Error("Failed pattern match at Specimen.Block (line 176, column 53 - line 178, column 32): " + [v2.constructor.name]);
+      }
+      ;
+      if (startsWith("type role ")(v1.value0)) {
+        return new BRole(map12(parseRoleLine)(v.value1));
+      }
+      ;
+      if (startsWith("type ")(v1.value0)) {
+        var v2 = parseTypeAlias(v.value1)(marginalia);
+        if (v2 instanceof Just) {
+          return new BTypeAlias(v2.value0);
+        }
+        ;
+        if (v2 instanceof Nothing) {
+          return new BRaw(chunk);
+        }
+        ;
+        throw new Error("Failed pattern match at Specimen.Block (line 180, column 53 - line 182, column 32): " + [v2.constructor.name]);
+      }
+      ;
       if (startsWith("class ")(v1.value0)) {
         return new BClass({
           head: v1.value0,
@@ -5623,6 +6116,45 @@
         return new BInstance({
           head: v1.value0,
           body: drop(1)(v.value1),
+          marginalia
+        });
+      }
+      ;
+      if (v1.value0 === "instance") {
+        return new BInstance({
+          head: v1.value0,
+          body: drop(1)(v.value1),
+          marginalia
+        });
+      }
+      ;
+      if (startsWith("derive ")(v1.value0)) {
+        return new BInstance({
+          head: v1.value0,
+          body: drop(1)(v.value1),
+          marginalia
+        });
+      }
+      ;
+      if (startsWith("else ")(v1.value0)) {
+        return new BInstance({
+          head: v1.value0,
+          body: drop(1)(v.value1),
+          marginalia
+        });
+      }
+      ;
+      if (v1.value0 === "else") {
+        return new BInstance({
+          head: v1.value0,
+          body: drop(1)(v.value1),
+          marginalia
+        });
+      }
+      ;
+      if (isFixityLine(v1.value0)) {
+        return new BFixity({
+          fixities: map12(parseFixityLine)(v.value1),
           marginalia
         });
       }
@@ -5642,20 +6174,72 @@
           return new BRaw(chunk);
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Block (line 98, column 22 - line 100, column 32): " + [v2.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Block (line 190, column 22 - line 192, column 32): " + [v2.constructor.name]);
       }
       ;
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Block (line 89, column 6 - line 100, column 32): " + [v1.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Block (line 166, column 6 - line 192, column 32): " + [v1.constructor.name]);
   };
   var chunkLines = function(src9) {
-    return filter(function($161) {
-      return !$$null($161);
+    return filter(function($232) {
+      return !$$null($232);
     })(groupChunks(split("\n")(src9)));
   };
+  var adoptLeadingSections = function(blocks) {
+    var isDocChunk = any2(function(l) {
+      return startsWith("-- |")(trim(l));
+    });
+    var headerAt = findIndex(function(v) {
+      if (v instanceof BHeader) {
+        return true;
+      }
+      ;
+      return false;
+    })(blocks);
+    if (headerAt instanceof Nothing) {
+      return blocks;
+    }
+    ;
+    if (headerAt instanceof Just) {
+      var docLines = concatMap(function(v) {
+        if (v instanceof BSection && isDocChunk(v.value0)) {
+          return stripDocPrefix(v.value0);
+        }
+        ;
+        return [];
+      })(take(headerAt.value0)(blocks));
+      var adopted = mapWithIndex2(function(i) {
+        return function(b) {
+          if (b instanceof BSection) {
+            if (i < headerAt.value0 && isDocChunk(b.value0)) {
+              return Nothing.value;
+            }
+            ;
+            if (i < headerAt.value0) {
+              return new Just(new BRaw(b.value0));
+            }
+            ;
+          }
+          ;
+          if (b instanceof BHeader && i === headerAt.value0) {
+            return new Just(new BHeader({
+              name: b.value0.name,
+              exports: b.value0.exports,
+              doc: docLines
+            }));
+          }
+          ;
+          return new Just(b);
+        };
+      })(blocks);
+      return catMaybes(adopted);
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Block (line 104, column 6 - line 119, column 33): " + [headerAt.constructor.name]);
+  };
   var extractBlocks = function(src9) {
-    return mergeImports(map7(classifyChunk)(chunkLines(src9)));
+    return adoptLeadingSections(mergeImports(map12(classifyChunk)(chunkLines(src9))));
   };
 
   // output/Specimen.Mount/foreign.js
@@ -6611,13 +7195,15 @@
   // output/Specimen.Render/index.js
   var show2 = /* @__PURE__ */ show(showInt);
   var mod4 = /* @__PURE__ */ mod(euclideanRingInt);
-  var compare2 = /* @__PURE__ */ compare(ordInt);
   var bind4 = /* @__PURE__ */ bind(bindMaybe);
+  var eqMaybe2 = /* @__PURE__ */ eqMaybe(eqInt);
+  var notEq1 = /* @__PURE__ */ notEq(eqMaybe2);
+  var append14 = /* @__PURE__ */ append(semigroupArray);
+  var compare2 = /* @__PURE__ */ compare(ordInt);
   var pure5 = /* @__PURE__ */ pure(applicativeMaybe);
   var map9 = /* @__PURE__ */ map(functorArray);
   var lookup3 = /* @__PURE__ */ lookup(ordString);
-  var eq12 = /* @__PURE__ */ eq(/* @__PURE__ */ eqMaybe(eqInt));
-  var append14 = /* @__PURE__ */ append(semigroupArray);
+  var eq3 = /* @__PURE__ */ eq(eqMaybe2);
   var ClassMethodSig = /* @__PURE__ */ (function() {
     function ClassMethodSig2(value0, value1) {
       this.value0 = value0;
@@ -6657,39 +7243,157 @@
         return false;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 150, column 14 - line 152, column 21): " + [v1.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 152, column 14 - line 154, column 21): " + [v1.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 148, column 17 - line 152, column 21): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 150, column 17 - line 154, column 21): " + [v.constructor.name]);
+  };
+  var splitTopLevelComma = function(s0) {
+    var go2 = function($copy_acc) {
+      return function($copy_cur) {
+        return function($copy_depth) {
+          return function($copy_xs) {
+            var $tco_var_acc = $copy_acc;
+            var $tco_var_cur = $copy_cur;
+            var $tco_var_depth = $copy_depth;
+            var $tco_done = false;
+            var $tco_result;
+            function $tco_loop(acc, cur, depth, xs) {
+              var v = uncons(xs);
+              if (v instanceof Nothing) {
+                $tco_done = true;
+                return snoc(acc)(trim(fromCharArray(cur)));
+              }
+              ;
+              if (v instanceof Just) {
+                if (v.value0.head === "(" || (v.value0.head === "{" || v.value0.head === "[")) {
+                  $tco_var_acc = acc;
+                  $tco_var_cur = snoc(cur)(v.value0.head);
+                  $tco_var_depth = depth + 1 | 0;
+                  $copy_xs = v.value0.tail;
+                  return;
+                }
+                ;
+                if (v.value0.head === ")" || (v.value0.head === "}" || v.value0.head === "]")) {
+                  $tco_var_acc = acc;
+                  $tco_var_cur = snoc(cur)(v.value0.head);
+                  $tco_var_depth = depth - 1 | 0;
+                  $copy_xs = v.value0.tail;
+                  return;
+                }
+                ;
+                if (v.value0.head === "," && depth === 0) {
+                  $tco_var_acc = snoc(acc)(trim(fromCharArray(cur)));
+                  $tco_var_cur = [];
+                  $tco_var_depth = 0;
+                  $copy_xs = v.value0.tail;
+                  return;
+                }
+                ;
+                if (otherwise) {
+                  $tco_var_acc = acc;
+                  $tco_var_cur = snoc(cur)(v.value0.head);
+                  $tco_var_depth = depth;
+                  $copy_xs = v.value0.tail;
+                  return;
+                }
+                ;
+              }
+              ;
+              throw new Error("Failed pattern match at Specimen.Render (line 751, column 25 - line 758, column 58): " + [v.constructor.name]);
+            }
+            ;
+            while (!$tco_done) {
+              $tco_result = $tco_loop($tco_var_acc, $tco_var_cur, $tco_var_depth, $copy_xs);
+            }
+            ;
+            return $tco_result;
+          };
+        };
+      };
+    };
+    return go2([])([])(0)(toCharArray(s0));
+  };
+  var splitLeadingInstanceKeywords = function(s0) {
+    var s = trim(s0);
+    var $$try3 = function(p) {
+      var v = stripPrefix(p)(s);
+      if (v instanceof Just && v.value0 !== "") {
+        return new Just({
+          kws: trim(p),
+          rest: v.value0
+        });
+      }
+      ;
+      return Nothing.value;
+    };
+    var candidates = ["else derive newtype instance ", "else derive instance ", "else newtype instance ", "else instance ", "derive newtype instance ", "derive instance ", "newtype instance ", "instance "];
+    return head(mapMaybe($$try3)(candidates));
+  };
+  var softBreaks = function(s) {
+    var v = regex("([a-z0-9])([A-Z])")(global);
+    if (v instanceof Right) {
+      return replace2(v.value0)("$1<wbr>$2")(replaceAll("_")("_<wbr>")(s));
+    }
+    ;
+    if (v instanceof Left) {
+      return s;
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Render (line 882, column 16 - line 884, column 15): " + [v.constructor.name]);
   };
   var sanitizeId = /* @__PURE__ */ (function() {
-    var $175 = replaceAll("<")("");
-    var $176 = replaceAll(">")("");
-    var $177 = replaceAll("=")("");
-    var $178 = replaceAll(")")("");
-    var $179 = replaceAll("(")("");
-    var $180 = replaceAll(":")("-");
-    var $181 = replaceAll(".")("-");
-    var $182 = replaceAll(" ")("-");
-    return function($183) {
-      return $175($176($177($178($179($180($181($182(toLower($183)))))))));
+    var $263 = replaceAll("<")("");
+    var $264 = replaceAll(">")("");
+    var $265 = replaceAll("=")("");
+    var $266 = replaceAll(")")("");
+    var $267 = replaceAll("(")("");
+    var $268 = replaceAll(":")("-");
+    var $269 = replaceAll(".")("-");
+    var $270 = replaceAll(" ")("-");
+    return function($271) {
+      return $263($264($265($266($267($268($269($270(toLower($271)))))))));
     };
   })();
   var renderMarginalia = function(notes) {
-    var $56 = $$null(notes);
-    if ($56) {
+    var $90 = $$null(notes);
+    if ($90) {
       return "";
     }
     ;
     var cls = (function() {
-      var $57 = isCompactMarginalia(notes);
-      if ($57) {
+      var $91 = isCompactMarginalia(notes);
+      if ($91) {
         return "marginalia marginalia-compact";
       }
       ;
       return "marginalia";
     })();
     return '<div class="' + (cls + ('">' + (docLinesToHtml(notes) + "</div>")));
+  };
+  var quietKeywords = function(s) {
+    var v = regex("^((?:else\\s+)?(?:derive\\s+)?(?:newtype\\s+)?(?:class|instance)\\b|(?:newtype|data|type)\\b)")(noFlags);
+    if (v instanceof Right) {
+      return replace2(v.value0)('<span class="kw">$1</span>')(s);
+    }
+    ;
+    if (v instanceof Left) {
+      return s;
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Render (line 893, column 3 - line 895, column 17): " + [v.constructor.name]);
+  };
+  var quietFixity = function(s) {
+    var v = regex("^(infix[lr]?\\s+\\d+\\s+(?:type\\s+)?)")(noFlags);
+    if (v instanceof Right) {
+      return replace2(v.value0)('<span class="kw">$1</span>')(replaceAll(" as ")('<span class="kw"> as </span>')(s));
+    }
+    ;
+    if (v instanceof Left) {
+      return s;
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Render (line 341, column 3 - line 344, column 17): " + [v.constructor.name]);
   };
   var parseSingleLineBody = function(raw) {
     var trimmed = trim(raw);
@@ -6705,7 +7409,7 @@
       return Nothing.value;
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 528, column 3 - line 533, column 23): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 823, column 3 - line 828, column 23): " + [v.constructor.name]);
   };
   var parseInstanceHead = function(h) {
     var trimmed = trim(h);
@@ -6724,7 +7428,7 @@
       };
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 400, column 3 - line 402, column 47): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 645, column 3 - line 647, column 47): " + [v.constructor.name]);
   };
   var panelId = function(moduleSlug) {
     return function(key) {
@@ -6744,6 +7448,74 @@
       ;
       return cols2 - v | 0;
     };
+  };
+  var oneParenGroup = function(t) {
+    return bind4(stripPrefix("(")(t))(function(inner0) {
+      return bind4(stripSuffix(")")(inner0))(function(inner) {
+        var depths = scanl(function(d) {
+          return function(c) {
+            var $103 = c === "(";
+            if ($103) {
+              return d + 1 | 0;
+            }
+            ;
+            var $104 = c === ")";
+            if ($104) {
+              return d - 1 | 0;
+            }
+            ;
+            return d;
+          };
+        })(0)(toCharArray(inner));
+        var $105 = all2(function(v) {
+          return v >= 0;
+        })(depths) && notEq1(last(depths))(new Just(-1 | 0));
+        if ($105) {
+          return new Just(trim(inner));
+        }
+        ;
+        return Nothing.value;
+      });
+    });
+  };
+  var splitTupleConstraint = function(s) {
+    if (s.connector instanceof ConConstraint && length3(s.body) > 60) {
+      var v = oneParenGroup(trim(s.body));
+      if (v instanceof Just) {
+        var pieces = splitTopLevelComma(v.value0);
+        var $108 = length(pieces) < 2;
+        if ($108) {
+          return [s];
+        }
+        ;
+        return append14(mapWithIndex2(function(i) {
+          return function(p) {
+            return {
+              body: (function() {
+                var $109 = i === 0;
+                if ($109) {
+                  return "( ";
+                }
+                ;
+                return ", ";
+              })() + p,
+              connector: ConNone.value
+            };
+          };
+        })(pieces))([{
+          body: ")",
+          connector: ConConstraint.value
+        }]);
+      }
+      ;
+      if (v instanceof Nothing) {
+        return [s];
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Render (line 721, column 5 - line 730, column 23): " + [v.constructor.name]);
+    }
+    ;
+    return [s];
   };
   var kindOrder = function(v) {
     if (v === "class") {
@@ -6789,7 +7561,7 @@
       return "";
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 185, column 20 - line 187, column 16): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 192, column 20 - line 194, column 16): " + [v.constructor.name]);
   };
   var foreignKey = function(f) {
     return (function() {
@@ -6800,30 +7572,45 @@
       return "";
     })() + f.name;
   };
+  var fixityKey = function(fx) {
+    var v = head(fx.fixities);
+    if (v instanceof Just) {
+      return "operator " + v.value0.alias;
+    }
+    ;
+    if (v instanceof Nothing) {
+      return "";
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Render (line 332, column 16 - line 334, column 16): " + [v.constructor.name]);
+  };
+  var firstJustOf = function(xs) {
+    return head(catMaybes(xs));
+  };
   var $$escape2 = /* @__PURE__ */ (function() {
-    var $184 = replaceAll('"')("&quot;");
-    var $185 = replaceAll(">")("&gt;");
-    var $186 = replaceAll("<")("&lt;");
-    var $187 = replaceAll("&")("&amp;");
-    return function($188) {
-      return $184($185($186($187($188))));
+    var $272 = replaceAll('"')("&quot;");
+    var $273 = replaceAll(">")("&gt;");
+    var $274 = replaceAll("<")("&lt;");
+    var $275 = replaceAll("&")("&amp;");
+    return function($276) {
+      return $272($273($274($275($276))));
     };
   })();
   var renderExportCell = function(v) {
     return '<div class="export-cell exp-' + (v.kind + ('">' + ((function() {
-      var $70 = v.label === "";
-      if ($70) {
+      var $120 = v.label === "";
+      if ($120) {
         return "";
       }
       ;
       return '<span class="export-kind">' + ($$escape2(v.label) + "</span>");
     })() + ((function() {
-      var $71 = v.name === "";
-      if ($71) {
+      var $121 = v.name === "";
+      if ($121) {
         return "";
       }
       ;
-      return '<span class="export-name">' + ($$escape2(v.name) + "</span>");
+      return '<span class="export-name">' + (softBreaks($$escape2(v.name)) + "</span>");
     })() + "</div>"))));
   };
   var renderFoot = function(v) {
@@ -6842,7 +7629,7 @@
         return "";
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 317, column 15 - line 319, column 20): " + [v.items.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 489, column 15 - line 491, column 20): " + [v.items.constructor.name]);
     })();
     var kw = (function() {
       if (v.qualified) {
@@ -6860,7 +7647,7 @@
         return "";
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 314, column 14 - line 316, column 20): " + [v.alias.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 486, column 14 - line 488, column 20): " + [v.alias.constructor.name]);
     })();
     return '<span class="kw">' + (kw + ("</span>" + ('<span class="mod">' + ($$escape2(v.mod) + ("</span>" + ('<span class="as">' + ($$escape2(asTxt) + ("</span>" + ('<span class="list">' + ($$escape2(listTxt) + "</span>"))))))))));
   };
@@ -6914,15 +7701,90 @@
             ;
           }
           ;
-          throw new Error("Failed pattern match at Specimen.Render (line 232, column 17 - line 236, column 67): " + [v.constructor.name]);
+          throw new Error("Failed pattern match at Specimen.Render (line 242, column 17 - line 246, column 67): " + [v.constructor.name]);
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Render (line 229, column 1 - line 229, column 50): " + [moduleSlug.constructor.name, notes.constructor.name, key.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Render (line 239, column 1 - line 239, column 50): " + [moduleSlug.constructor.name, notes.constructor.name, key.constructor.name]);
       };
     };
   };
   var renderRaw = function(lines) {
     return '<section class="row kind-raw">' + ('<span class="label"></span>' + ('<pre class="raw">' + ($$escape2(joinWith("\n")(lines)) + "</pre></section>")));
+  };
+  var renderRoleLine = function(r) {
+    return '<div class="fixity-line">' + ('<span class="name"><span class="kw">type role </span>' + ($$escape2(r.name) + ("</span>" + ('<span class="sep"></span>' + ('<span class="type role-list">' + ($$escape2(r.roles) + "</span></div>"))))));
+  };
+  var renderRoles = function(rs) {
+    return '<section class="row kind-role">' + (renderLabel("Roles") + (joinWith("")(map9(renderRoleLine)(rs)) + "</section>"));
+  };
+  var renderSection = function(chunk) {
+    var stripComment = function(l) {
+      var t = trim(l);
+      return fromMaybe(t)(firstJustOf([stripPrefix("-- |")(t), stripPrefix("--")(t)]));
+    };
+    var isRule = function(s) {
+      var v = regex("^[\\s\u2501\u2500\\-=_*~\u2550\u2594#]*$")(noFlags);
+      if (v instanceof Right) {
+        return test(v.value0)(s);
+      }
+      ;
+      if (v instanceof Left) {
+        return false;
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Render (line 456, column 16 - line 458, column 23): " + [v.constructor.name]);
+    };
+    var titles = filter(function(s) {
+      return s !== "" && !isRule(s);
+    })(map9(function($277) {
+      return trim(stripComment($277));
+    })(chunk));
+    return '<section class="row kind-section">' + ('<div class="section-title">' + (joinWith("<br>")(map9($$escape2)(titles)) + "</div></section>"));
+  };
+  var endsWithWhere = function(s) {
+    return s === "where" || (function() {
+      var v = stripSuffix(" where")(s);
+      if (v instanceof Just) {
+        return true;
+      }
+      ;
+      if (v instanceof Nothing) {
+        return false;
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Render (line 583, column 35 - line 585, column 19): " + [v.constructor.name]);
+    })();
+  };
+  var gatherInstanceHead = function(head2) {
+    return function(body) {
+      var trimmedHead = trim(head2);
+      var $153 = endsWithWhere(trimmedHead);
+      if ($153) {
+        return {
+          headFull: trimmedHead,
+          rest: body
+        };
+      }
+      ;
+      var v = findIndex(function($278) {
+        return endsWithWhere(trim($278));
+      })(body);
+      if (v instanceof Just) {
+        return {
+          headFull: joinWith(" ")(append14([trimmedHead])(map9(trim)(take(v.value0 + 1 | 0)(body)))),
+          rest: drop(v.value0 + 1 | 0)(body)
+        };
+      }
+      ;
+      if (v instanceof Nothing) {
+        return {
+          headFull: trimmedHead,
+          rest: body
+        };
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Render (line 575, column 8 - line 580, column 53): " + [v.constructor.name]);
+    };
   };
   var emptyCell = {
     kind: "empty",
@@ -6930,15 +7792,52 @@
     name: ""
   };
   var decorateGlyphs = /* @__PURE__ */ (function() {
-    var $189 = replaceAll("\u2200")('<span class="g">\u2200</span>');
-    var $190 = replaceAll("\u21D0")('<span class="g">\u21D0</span>');
-    var $191 = replaceAll("\u21D2")('<span class="g">\u21D2</span>');
-    var $192 = replaceAll("\u2190")('<span class="g">\u2190</span>');
-    var $193 = replaceAll("\u2192")('<span class="g">\u2192</span>');
-    return function($194) {
-      return $189($190($191($192($193($194)))));
+    var $279 = replaceAll("\u2200")('<span class="g">\u2200</span>');
+    var $280 = replaceAll("\u21D0")('<span class="g">\u21D0</span>');
+    var $281 = replaceAll("\u21D2")('<span class="g">\u21D2</span>');
+    var $282 = replaceAll("\u2190")('<span class="g">\u2190</span>');
+    var $283 = replaceAll("\u2192")('<span class="g">\u2192</span>');
+    return function($284) {
+      return $279($280($281($282($283($284)))));
     };
   })();
+  var renderCtorLine = function(i) {
+    return function(ctor) {
+      return '<div class="ctor-line">' + ('<span class="ctor-sep">' + ((function() {
+        var $156 = i === 0;
+        if ($156) {
+          return "=";
+        }
+        ;
+        return "|";
+      })() + ("</span>" + ('<span class="ctor-body">' + ('<span class="ctor-name">' + ($$escape2(ctor.name) + ("</span>" + ((function() {
+        var $157 = ctor.args === "";
+        if ($157) {
+          return "";
+        }
+        ;
+        return ' <span class="ctor-args">' + (decorateGlyphs($$escape2(ctor.args)) + "</span>");
+      })() + ((function() {
+        if (ctor.comment instanceof Just) {
+          return '<span class="ctor-comment">' + ($$escape2(ctor.comment.value0) + "</span>");
+        }
+        ;
+        if (ctor.comment instanceof Nothing) {
+          return "";
+        }
+        ;
+        throw new Error("Failed pattern match at Specimen.Render (line 375, column 9 - line 377, column 24): " + [ctor.comment.constructor.name]);
+      })() + "</span></div>")))))))));
+    };
+  };
+  var renderFixityLine = function(f) {
+    return '<div class="fixity-line">' + ('<span class="name">' + (decorateGlyphs($$escape2(f.alias)) + ("</span>" + ('<span class="sep"></span>' + ('<span class="type">' + (decorateGlyphs(quietFixity($$escape2(f.code))) + "</span></div>"))))));
+  };
+  var renderFixity = function(noteHtml) {
+    return function(fx) {
+      return '<section class="row kind-operator">' + (renderLabel("Operator") + (joinWith("")(map9(renderFixityLine)(fx.fixities)) + (renderMarginalia(fx.marginalia) + (noteHtml + "</section>"))));
+    };
+  };
   var renderForeign = function(noteHtml) {
     return function(f) {
       var label4 = (function() {
@@ -6949,8 +7848,8 @@
         return "Foreign";
       })();
       return '<section class="row kind-foreign">' + (renderLabel(label4) + ('<span class="name">' + ($$escape2(f.name) + ("</span>" + ((function() {
-        var $99 = f.sig === "";
-        if ($99) {
+        var $161 = f.sig === "";
+        if ($161) {
           return '<span class="sep"></span><span class="type"></span>';
         }
         ;
@@ -6962,6 +7861,26 @@
     return function(sig) {
       return decorateGlyphs(colorize(colors)($$escape2(sig)));
     };
+  };
+  var renderKindSig = function(v) {
+    if (v instanceof Nothing) {
+      return "";
+    }
+    ;
+    if (v instanceof Just) {
+      var v1 = indexOf2(" :: ")(v.value0);
+      if (v1 instanceof Just) {
+        return '<div class="decl-kind-sig">' + ('<span class="name">' + (quietKeywords($$escape2(take3(v1.value0)(v.value0))) + ("</span>" + ('<span class="sep">::</span>' + ('<span class="type">' + (decorateGlyphs($$escape2(drop3(v1.value0 + 4 | 0)(v.value0))) + "</span></div>"))))));
+      }
+      ;
+      if (v1 instanceof Nothing) {
+        return '<div class="decl-kind-sig"><span class="name">' + (quietKeywords($$escape2(v.value0)) + "</span></div>");
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Render (line 411, column 15 - line 420, column 57): " + [v1.constructor.name]);
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Render (line 409, column 17 - line 420, column 57): " + [v.constructor.name]);
   };
   var renderPreBody = function(lines) {
     return '<pre class="defn-body">' + (decorateGlyphs($$escape2(joinWith("\n")(lines))) + "</pre>");
@@ -6981,30 +7900,54 @@
         return renderPreBody([v[0]]);
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 508, column 15 - line 515, column 38): " + [v1.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 803, column 15 - line 810, column 38): " + [v1.constructor.name]);
     }
     ;
     return renderPreBody(v);
   };
-  var renderInstance = function(noteHtml) {
-    return function(v) {
-      var parts = parseInstanceHead(v.head);
-      return '<section class="row kind-instance">' + (renderLabel("Instance") + ('<span class="name">' + ($$escape2(parts.name) + ("</span>" + ((function() {
-        if (parts.sig instanceof Just) {
-          return '<span class="sep">::</span>' + ('<span class="type">' + (decorateGlyphs($$escape2(parts.sig.value0)) + "</span>"));
+  var renderData = function(noteHtml) {
+    return function(d) {
+      var label4 = (function() {
+        if (d.isNewtype) {
+          return "Newtype";
         }
         ;
-        if (parts.sig instanceof Nothing) {
-          return '<span class="sep"></span><span class="type"></span>';
+        return "Data";
+      })();
+      var kw = (function() {
+        if (d.isNewtype) {
+          return "newtype ";
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Render (line 386, column 9 - line 391, column 70): " + [parts.sig.constructor.name]);
-      })() + (renderBody(v.body) + (renderMarginalia(v.marginalia) + (noteHtml + "</section>"))))))));
+        return "data ";
+      })();
+      return '<section class="row kind-data' + ((function() {
+        if (d.isNewtype) {
+          return " kind-newtype";
+        }
+        ;
+        return "";
+      })() + ('">' + (renderLabel(label4) + (renderKindSig(d.kindSig) + ('<span class="name"><span class="kw">' + (kw + ("</span>" + ($$escape2(d.name) + ("</span>" + (joinWith("")(mapWithIndex2(renderCtorLine)(d.ctors)) + ((function() {
+        var $175 = $$null(d.payload);
+        if ($175) {
+          return "";
+        }
+        ;
+        return renderPreBody(d.payload);
+      })() + (renderMarginalia(d.marginalia) + (noteHtml + "</section>")))))))))))));
     };
   };
   var renderStation = function(colors) {
     return function(argsStart) {
       return function(v) {
+        var proseClass = (function() {
+          var $179 = contains('"')(v.body);
+          if ($179) {
+            return " sig-station-prose";
+          }
+          ;
+          return "";
+        })();
         var opHtml = (function() {
           if (v.connector instanceof ConDot) {
             return "";
@@ -7022,7 +7965,7 @@
             return "";
           }
           ;
-          throw new Error("Failed pattern match at Specimen.Render (line 482, column 14 - line 486, column 26): " + [v.connector.constructor.name]);
+          throw new Error("Failed pattern match at Specimen.Render (line 774, column 14 - line 778, column 26): " + [v.connector.constructor.name]);
         })();
         var opClass = (function() {
           if (v.connector instanceof ConConstraint) {
@@ -7050,12 +7993,12 @@
           ;
           return coloredBody;
         })();
-        return '<span class="sig-station-body' + (boundaryClass + ('">' + (bodyHtml + ("</span>" + ('<span class="sig-station-op' + (opClass + (boundaryClass + ('">' + (opHtml + "</span>")))))))));
+        return '<span class="sig-station-body' + (boundaryClass + (proseClass + ('">' + (bodyHtml + ("</span>" + ('<span class="sig-station-op' + (opClass + (boundaryClass + ('">' + (opHtml + "</span>"))))))))));
       };
     };
   };
   var renderStacked = function(colors) {
-    return function(stations) {
+    return function(stations0) {
       var isConstraint = function(s) {
         if (s.connector instanceof ConConstraint) {
           return true;
@@ -7063,6 +8006,7 @@
         ;
         return false;
       };
+      var stations = concatMap(splitTupleConstraint)(stations0);
       var firstArgIdx = (function() {
         var v = findLastIndex(isConstraint)(stations);
         if (v instanceof Just) {
@@ -7073,11 +8017,11 @@
           return Nothing.value;
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Render (line 453, column 19 - line 455, column 25): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Render (line 699, column 19 - line 701, column 25): " + [v.constructor.name]);
       })();
       return '<div class="sig-stack">' + (joinWith("")(mapWithIndex2(function(i) {
         return function(s) {
-          return renderStation(colors)(eq12(new Just(i))(firstArgIdx))(s);
+          return renderStation(colors)(eq3(new Just(i))(firstArgIdx))(s);
         };
       })(stations)) + "</div>");
     };
@@ -7086,8 +8030,8 @@
     if (v instanceof ClassMethodSig) {
       var colors = assignColors(forallVars(v.value1));
       var typeHtml = (function() {
-        var $126 = shouldStack(v.value1);
-        if ($126) {
+        var $190 = shouldStack(v.value1);
+        if ($190) {
           return renderStacked(colors)(segmentSig(v.value1));
         }
         ;
@@ -7100,7 +8044,69 @@
       return '<pre class="defn-body">' + (decorateGlyphs($$escape2(v.value0)) + "</pre>");
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 360, column 19 - line 375, column 75): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 532, column 19 - line 547, column 75): " + [v.constructor.name]);
+  };
+  var renderInstanceSig = function(parts) {
+    var sigHtml = function(s) {
+      var stripped = (function() {
+        var v2 = stripSuffix(" where")(trim(s));
+        if (v2 instanceof Just) {
+          return {
+            sig: v2.value0,
+            hasWhere: true
+          };
+        }
+        ;
+        if (v2 instanceof Nothing) {
+          return {
+            sig: trim(s),
+            hasWhere: false
+          };
+        }
+        ;
+        throw new Error("Failed pattern match at Specimen.Render (line 597, column 20 - line 599, column 61): " + [v2.constructor.name]);
+      })();
+      var colors = assignColors(forallVars(stripped.sig));
+      var typeHtml = (function() {
+        var $196 = shouldStack(stripped.sig);
+        if ($196) {
+          return renderStacked(colors)(segmentSig(stripped.sig));
+        }
+        ;
+        return renderInline(colors)(stripped.sig);
+      })();
+      return typeHtml + (function() {
+        if (stripped.hasWhere) {
+          return '<span class="inst-where"> where</span>';
+        }
+        ;
+        return "";
+      })();
+    };
+    if (parts.sig instanceof Just) {
+      return '<span class="name">' + (quietKeywords($$escape2(parts.name)) + ("</span>" + ('<span class="sep">::</span>' + ('<span class="type">' + (sigHtml(parts.sig.value0) + "</span>")))));
+    }
+    ;
+    if (parts.sig instanceof Nothing) {
+      var v = splitLeadingInstanceKeywords(parts.name);
+      if (v instanceof Just) {
+        return '<span class="name"><span class="kw">' + ($$escape2(v.value0.kws) + ("</span></span>" + ('<span class="sep"></span>' + ('<span class="type">' + (sigHtml(v.value0.rest) + "</span>")))));
+      }
+      ;
+      if (v instanceof Nothing) {
+        return '<span class="name">' + (quietKeywords($$escape2(parts.name)) + '</span><span class="sep"></span><span class="type"></span>');
+      }
+      ;
+      throw new Error("Failed pattern match at Specimen.Render (line 612, column 16 - line 619, column 71): " + [v.constructor.name]);
+    }
+    ;
+    throw new Error("Failed pattern match at Specimen.Render (line 607, column 6 - line 619, column 71): " + [parts.sig.constructor.name]);
+  };
+  var renderInstance = function(noteHtml) {
+    return function(v) {
+      var gathered = gatherInstanceHead(v.head)(v.body);
+      return '<section class="row kind-instance">' + (renderLabel("Instance") + (renderInstanceSig(parseInstanceHead(gathered.headFull)) + (renderBody(gathered.rest) + (renderMarginalia(v.marginalia) + (noteHtml + "</section>")))));
+    };
   };
   var renderSig = function(name15) {
     return function(v) {
@@ -7111,8 +8117,8 @@
       if (v instanceof Just) {
         var colors = assignColors(forallVars(v.value0));
         var typeHtml = (function() {
-          var $131 = shouldStack(v.value0);
-          if ($131) {
+          var $210 = shouldStack(v.value0);
+          if ($210) {
             return renderStacked(colors)(segmentSig(v.value0));
           }
           ;
@@ -7121,13 +8127,37 @@
         return '<span class="name">' + ($$escape2(name15) + ("</span>" + ('<span class="sep">::</span>' + ('<span class="type">' + (typeHtml + "</span>")))));
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 421, column 18 - line 436, column 60): " + [v.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 666, column 18 - line 681, column 60): " + [v.constructor.name]);
     };
   };
   var renderValue = function(noteHtml) {
     return function(v) {
       return '<section class="row kind-value">' + (renderLabel("Function") + (renderSig(v.name)(v.sig) + (renderBody(v.body) + (renderMarginalia(v.marginalia) + (noteHtml + "</section>")))));
     };
+  };
+  var renderTypeAlias = function(noteHtml) {
+    return function(t) {
+      return '<section class="row kind-type">' + (renderLabel("Type") + (renderKindSig(t.kindSig) + ('<span class="name"><span class="kw">type </span>' + ($$escape2(t.name) + ("</span>" + ((function() {
+        if (t.rhs.length === 0) {
+          return "";
+        }
+        ;
+        if (t.rhs.length === 1) {
+          return '<span class="sep">=</span>' + ('<span class="type">' + (decorateGlyphs($$escape2(t["rhs"][0])) + "</span>"));
+        }
+        ;
+        return '<span class="sep">=</span>' + ('<span class="type"></span>' + renderPreBody(t.rhs));
+      })() + (renderMarginalia(t.marginalia) + (noteHtml + "</section>"))))))));
+    };
+  };
+  var dataKey = function(d) {
+    return (function() {
+      if (d.isNewtype) {
+        return "newtype ";
+      }
+      ;
+      return "data ";
+    })() + d.name;
   };
   var classifyClassLine = function(raw) {
     var trimmed = trim(raw);
@@ -7140,11 +8170,11 @@
       return new ClassRaw(raw);
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 354, column 3 - line 357, column 28): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 526, column 3 - line 529, column 28): " + [v.constructor.name]);
   };
   var renderClassBody = function(body) {
-    var $135 = $$null(body);
-    if ($135) {
+    var $217 = $$null(body);
+    if ($217) {
       return "";
     }
     ;
@@ -7153,7 +8183,7 @@
   };
   var renderClass = function(noteHtml) {
     return function(v) {
-      return '<section class="row kind-class">' + (renderLabel("Class") + ('<code class="class-head">' + (decorateGlyphs($$escape2(v.head)) + ("</code>" + (renderClassBody(v.body) + (renderMarginalia(v.marginalia) + (noteHtml + "</section>")))))));
+      return '<section class="row kind-class">' + (renderLabel("Class") + ('<code class="class-head">' + (decorateGlyphs(quietKeywords($$escape2(v.head))) + ("</code>" + (renderClassBody(v.body) + (renderMarginalia(v.marginalia) + (noteHtml + "</section>")))))));
     };
   };
   var classNameOf = function(head2) {
@@ -7167,7 +8197,7 @@
         return head2;
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 198, column 18 - line 200, column 22): " + [v2.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 208, column 18 - line 210, column 22): " + [v2.constructor.name]);
     })();
     var afterCtx = (function() {
       var v2 = indexOf2(" <= ")(afterClass);
@@ -7185,10 +8215,10 @@
           return afterClass;
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Render (line 203, column 18 - line 205, column 30): " + [v1.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Render (line 213, column 18 - line 215, column 30): " + [v1.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 201, column 16 - line 205, column 30): " + [v2.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 211, column 16 - line 215, column 30): " + [v2.constructor.name]);
     })();
     var trimmed = trim(afterCtx);
     var v = indexOf2(" ")(trimmed);
@@ -7200,7 +8230,7 @@
       return trimmed;
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 208, column 5 - line 210, column 25): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 218, column 5 - line 220, column 25): " + [v.constructor.name]);
   };
   var classKey = function(head2) {
     return "class " + classNameOf(head2);
@@ -7232,11 +8262,31 @@
           return renderValue(lookupNote(moduleSlug)(notes)(v.value0.name))(v.value0);
         }
         ;
+        if (v instanceof BData) {
+          return renderData(lookupNote(moduleSlug)(notes)(dataKey(v.value0)))(v.value0);
+        }
+        ;
+        if (v instanceof BTypeAlias) {
+          return renderTypeAlias(lookupNote(moduleSlug)(notes)("type " + v.value0.name))(v.value0);
+        }
+        ;
+        if (v instanceof BFixity) {
+          return renderFixity(lookupNote(moduleSlug)(notes)(fixityKey(v.value0)))(v.value0);
+        }
+        ;
+        if (v instanceof BRole) {
+          return renderRoles(v.value0);
+        }
+        ;
+        if (v instanceof BSection) {
+          return renderSection(v.value0);
+        }
+        ;
         if (v instanceof BRaw) {
           return renderRaw(v.value0);
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Render (line 170, column 32 - line 177, column 33): " + [v.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Render (line 172, column 32 - line 184, column 33): " + [v.constructor.name]);
       };
     };
   };
@@ -7297,17 +8347,17 @@
           ;
         }
         ;
-        throw new Error("Failed pattern match at Specimen.Render (line 141, column 18 - line 145, column 87): " + [v2.constructor.name]);
+        throw new Error("Failed pattern match at Specimen.Render (line 143, column 18 - line 147, column 87): " + [v2.constructor.name]);
       }
       ;
-      throw new Error("Failed pattern match at Specimen.Render (line 139, column 16 - line 145, column 87): " + [v1.constructor.name]);
+      throw new Error("Failed pattern match at Specimen.Render (line 141, column 16 - line 147, column 87): " + [v1.constructor.name]);
     }
     ;
-    throw new Error("Failed pattern match at Specimen.Render (line 137, column 6 - line 145, column 87): " + [v.constructor.name]);
+    throw new Error("Failed pattern match at Specimen.Render (line 139, column 6 - line 147, column 87): " + [v.constructor.name]);
   };
   var renderExports = function(exports) {
-    var $163 = $$null(exports);
-    if ($163) {
+    var $250 = $$null(exports);
+    if ($250) {
       return "";
     }
     ;
@@ -7317,11 +8367,11 @@
     return '<div class="exports">' + (joinWith("")(map9(renderExportCell)(padded)) + "</div>");
   };
   var renderHeader = function(v) {
-    return '<header class="specimen-head">' + ('<div class="kicker">PureScript Module</div>' + ("<h1>" + ($$escape2(v.name) + ("</h1>" + (renderExports(v.exports) + "</header>")))));
+    return '<header class="specimen-head">' + ('<div class="kicker">PureScript Module</div>' + ("<h1>" + ($$escape2(v.name) + ("</h1>" + (renderExports(v.exports) + (renderMarginalia(v.doc) + "</header>"))))));
   };
   var renderDocument = function(v) {
-    var nonHeader = filter(function($195) {
-      return !isHeader($195);
+    var nonHeader = filter(function($285) {
+      return !isHeader($285);
     })(v.blocks);
     var header = (function() {
       var v1 = find2(isHeader)(v.blocks);
@@ -11717,12 +12767,12 @@
 
   // output/Hylograph.HATS.InterpreterTick/index.js
   var append3 = /* @__PURE__ */ append(semigroupArray);
-  var map12 = /* @__PURE__ */ map(functorArray);
+  var map13 = /* @__PURE__ */ map(functorArray);
   var bind7 = /* @__PURE__ */ bind(bindEffect);
   var traverse_2 = /* @__PURE__ */ traverse_(applicativeEffect)(foldableArray);
   var pure7 = /* @__PURE__ */ pure(applicativeEffect);
   var unwrap3 = /* @__PURE__ */ unwrap();
-  var map13 = /* @__PURE__ */ map(functorMaybe);
+  var map14 = /* @__PURE__ */ map(functorMaybe);
   var map23 = /* @__PURE__ */ map(functorEffect);
   var traverse2 = /* @__PURE__ */ traverse(traversableArray)(applicativeEffect);
   var union3 = /* @__PURE__ */ union(ordString);
@@ -11864,7 +12914,7 @@
     }
     ;
     if (v instanceof WithContext) {
-      return map12(function(v1) {
+      return map13(function(v1) {
         return v1.datum;
       })(v.value0);
     }
@@ -12281,7 +13331,7 @@
                 ;
                 if (phaseSpec.transition instanceof Just) {
                   var duration2 = unwrap3(phaseSpec.transition.value0.duration);
-                  var baseDelay = fromMaybe(0)(map13(unwrap3)(phaseSpec.transition.value0.delay));
+                  var baseDelay = fromMaybe(0)(map14(unwrap3)(phaseSpec.transition.value0.delay));
                   var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
                   var delay = baseDelay + staggerDelay * toNumber(idx);
                   var easing = toTickEasing(phaseSpec.transition.value0.easing);
@@ -12302,7 +13352,7 @@
               ;
               if (phaseSpec.transition instanceof Just) {
                 var duration2 = unwrap3(phaseSpec.transition.value0.duration);
-                var baseDelay = fromMaybe(0)(map13(unwrap3)(phaseSpec.transition.value0.delay));
+                var baseDelay = fromMaybe(0)(map14(unwrap3)(phaseSpec.transition.value0.delay));
                 var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
                 var delay = baseDelay + staggerDelay * toNumber(idx);
                 var easing = toTickEasing(phaseSpec.transition.value0.easing);
@@ -12323,7 +13373,7 @@
                 ;
                 if (phaseSpec.transition instanceof Just) {
                   var duration2 = unwrap3(phaseSpec.transition.value0.duration);
-                  var baseDelay = fromMaybe(0)(map13(unwrap3)(phaseSpec.transition.value0.delay));
+                  var baseDelay = fromMaybe(0)(map14(unwrap3)(phaseSpec.transition.value0.delay));
                   var staggerDelay = fromMaybe(0)(phaseSpec.transition.value0.staggerDelay);
                   var delay = baseDelay + staggerDelay * toNumber(idx);
                   var easing = toTickEasing(phaseSpec.transition.value0.easing);
@@ -12525,7 +13575,7 @@
                           var childMaps = traverse2(goWithDatum(el))(itemTree.value0.children)();
                           return {
                             element: el,
-                            childSelections: foldl2(union3)(empty2)(map12(function(v) {
+                            childSelections: foldl2(union3)(empty2)(map13(function(v) {
                               return v.selections;
                             })(childMaps)),
                             transitions
@@ -12570,15 +13620,15 @@
                 var items = runEnumeration(foldSpec.enumerate);
                 return function __do3() {
                   var results = traverseWithIndex2(renderEnteringItem(p)(foldSpec.name)(foldSpec.keyFn)(foldSpec.template)(foldSpec.gup))(items)();
-                  var elements = map12(function(v1) {
+                  var elements = map13(function(v1) {
                     return v1.element;
                   })(results);
-                  var childMaps = foldl2(union3)(empty2)(map12(function(v1) {
+                  var childMaps = foldl2(union3)(empty2)(map13(function(v1) {
                     return v1.childSelections;
                   })(results));
                   return {
                     selections: insert4(foldSpec.name)(elements)(childMaps),
-                    entering: [catMaybes(map12(function(v1) {
+                    entering: [catMaybes(map13(function(v1) {
                       return v1.transitions;
                     })(results))],
                     updating: [],
@@ -12655,7 +13705,7 @@
               if (v instanceof MkFold) {
                 return runSomeFold(v.value0)(function(spec) {
                   var items = runEnumeration(spec.enumerate);
-                  var newKeys = fromFoldable7(map12(spec.keyFn)(items));
+                  var newKeys = fromFoldable7(map13(spec.keyFn)(items));
                   var tagName2 = elementTypeToTagName(spec.elementType);
                   return function __do3() {
                     var existingEls = getChildElementsForFold(p)(tagName2)(spec.name)();
@@ -12668,7 +13718,7 @@
                         };
                       };
                     })(existingEls)();
-                    var existingKeys = fromFoldable7(map12(function(v1) {
+                    var existingKeys = fromFoldable7(map13(function(v1) {
                       return v1.key;
                     })(existingKeysAndEls));
                     var enterKeys = difference4(newKeys)(existingKeys);
@@ -12785,15 +13835,15 @@
                       return member4(spec.keyFn(d))(enterKeys);
                     })(items);
                     var enterResults = traverseWithIndex2(renderEnteringItem(p)(spec.name)(spec.keyFn)(spec.template)(spec.gup))(enterItems)();
-                    var updateElements = map12(function(v1) {
+                    var updateElements = map13(function(v1) {
                       return v1.element;
                     })(filter(function(v1) {
                       return member4(v1.key)(updateKeys);
                     })(existingKeysAndEls));
-                    var enterElements = map12(function(v1) {
+                    var enterElements = map13(function(v1) {
                       return v1.element;
                     })(enterResults);
-                    var childMaps = foldl2(union3)(empty2)(map12(function(v1) {
+                    var childMaps = foldl2(union3)(empty2)(map13(function(v1) {
                       return v1.childSelections;
                     })(enterResults));
                     var selections = insert4(spec.name)(append3(updateElements)(enterElements))(childMaps);
@@ -12801,7 +13851,7 @@
                     return {
                       result: {
                         selections,
-                        entering: [catMaybes(map12(function(v1) {
+                        entering: [catMaybes(map13(function(v1) {
                           return v1.transitions;
                         })(enterResults))],
                         updating: [catMaybes(updateTransitions)],
@@ -13241,7 +14291,7 @@
 
   // output/Hylograph.ForceEngine.Setup.WASM/index.js
   var pure9 = /* @__PURE__ */ pure(applicativeEffect);
-  var eq3 = /* @__PURE__ */ eq(eqForceType);
+  var eq4 = /* @__PURE__ */ eq(eqForceType);
   var for_5 = /* @__PURE__ */ for_(applicativeEffect)(foldableMaybe);
   var when5 = /* @__PURE__ */ when(applicativeEffect);
   var warnIfFiltered = function(fc) {
@@ -13376,25 +14426,25 @@
     return function(sim) {
       var forces = getForces(setupConfig);
       var manyBodyForce = find2(function(f) {
-        return eq3(f.forceType)(ForceManyBody.value);
+        return eq4(f.forceType)(ForceManyBody.value);
       })(forces);
       var collideForce = find2(function(f) {
-        return eq3(f.forceType)(ForceCollide.value);
+        return eq4(f.forceType)(ForceCollide.value);
       })(forces);
       var linkForce = find2(function(f) {
-        return eq3(f.forceType)(ForceLink.value);
+        return eq4(f.forceType)(ForceLink.value);
       })(forces);
       var centerForce = find2(function(f) {
-        return eq3(f.forceType)(ForceCenter.value);
+        return eq4(f.forceType)(ForceCenter.value);
       })(forces);
       var posXForce = find2(function(f) {
-        return eq3(f.forceType)(ForcePositionX.value);
+        return eq4(f.forceType)(ForcePositionX.value);
       })(forces);
       var posYForce = find2(function(f) {
-        return eq3(f.forceType)(ForcePositionY.value);
+        return eq4(f.forceType)(ForcePositionY.value);
       })(forces);
       var radialForce = find2(function(f) {
-        return eq3(f.forceType)(ForceRadial.value);
+        return eq4(f.forceType)(ForceRadial.value);
       })(forces);
       return function __do3() {
         for_5(radialForce)(function(v) {
@@ -13408,13 +14458,13 @@
         for_5(posYForce)(configureForceY(sim.wasmSim))();
         enableForces(sim.wasmSim)({
           manyBody: any2(function(f) {
-            return eq3(f.forceType)(ForceManyBody.value);
+            return eq4(f.forceType)(ForceManyBody.value);
           })(forces),
           links: any2(function(f) {
-            return eq3(f.forceType)(ForceLink.value);
+            return eq4(f.forceType)(ForceLink.value);
           })(forces),
           center: any2(function(f) {
-            return eq3(f.forceType)(ForceCenter.value);
+            return eq4(f.forceType)(ForceCenter.value);
           })(forces)
         })();
         var params = getParams(setupConfig);
@@ -14100,7 +15150,7 @@
   var sort3 = /* @__PURE__ */ sort(ordInt);
   var fromFoldable9 = /* @__PURE__ */ fromFoldable(foldableSet);
   var fromFoldable14 = /* @__PURE__ */ fromFoldable3(foldableArray)(ordInt);
-  var map14 = /* @__PURE__ */ map(functorArray);
+  var map15 = /* @__PURE__ */ map(functorArray);
   var show5 = /* @__PURE__ */ show(showNumber);
   var pure11 = /* @__PURE__ */ pure(applicativeEffect);
   var show12 = /* @__PURE__ */ show(showInt);
@@ -14116,7 +15166,7 @@
   var lookup5 = /* @__PURE__ */ lookup(ordInt);
   var mod5 = /* @__PURE__ */ mod(euclideanRingInt);
   var sortedLayers = function(bubbles2) {
-    return sort3(fromFoldable9(fromFoldable14(map14(function(v) {
+    return sort3(fromFoldable9(fromFoldable14(map15(function(v) {
       return v.layer;
     })(bubbles2))));
   };
@@ -14327,7 +15377,7 @@
 
   // output/Data.Graph.Weighted/index.js
   var fromFoldable10 = /* @__PURE__ */ fromFoldable3(foldableArray);
-  var map15 = /* @__PURE__ */ map(functorArray);
+  var map16 = /* @__PURE__ */ map(functorArray);
   var toUnfoldable6 = /* @__PURE__ */ toUnfoldable3(unfoldableArray);
   var toUnfoldable1 = /* @__PURE__ */ toUnfoldable(unfoldableArray);
   var foldl5 = /* @__PURE__ */ foldl(foldableArray);
@@ -14336,13 +15386,13 @@
     var fromFoldable23 = fromFoldable2(dictOrd)(foldableArray);
     return function(v) {
       var convertEntry = function(v1) {
-        return new Tuple(v1.value0, fromFoldable18(map15(function(v2) {
+        return new Tuple(v1.value0, fromFoldable18(map16(function(v2) {
           return v2.target;
         })(v1.value1)));
       };
       return {
         nodes: toUnfoldable6(v.nodeSet),
-        edges: fromFoldable23(map15(convertEntry)(toUnfoldable1(v.forward)))
+        edges: fromFoldable23(map16(convertEntry)(toUnfoldable1(v.forward)))
       };
     };
   };
@@ -14575,7 +15625,7 @@
 
   // output/Data.Graph.Weighted.DAG/index.js
   var foldl6 = /* @__PURE__ */ foldl(foldableArray);
-  var map16 = /* @__PURE__ */ map(functorArray);
+  var map17 = /* @__PURE__ */ map(functorArray);
   var append6 = /* @__PURE__ */ append(semigroupArray);
   var CycleDetected = /* @__PURE__ */ (function() {
     function CycleDetected2(value0) {
@@ -14631,7 +15681,7 @@
                 }
                 ;
                 if (v1 instanceof Just) {
-                  var targets = map16(function(v22) {
+                  var targets = map17(function(v22) {
                     return v22.target;
                   })(outgoing1(v1.value0.head)(v));
                   var v2 = foldl6(function(acc) {
@@ -14708,7 +15758,7 @@
   var sort4 = /* @__PURE__ */ sort(ordInt);
   var bind8 = /* @__PURE__ */ bind(bindMaybe);
   var pure12 = /* @__PURE__ */ pure(applicativeMaybe);
-  var map17 = /* @__PURE__ */ map(functorArray);
+  var map18 = /* @__PURE__ */ map(functorArray);
   var outgoing3 = /* @__PURE__ */ outgoing2(ordString);
   var lookup6 = /* @__PURE__ */ lookup(ordString);
   var foldl7 = /* @__PURE__ */ foldl(foldableArray);
@@ -14761,7 +15811,7 @@
   var layerOf = function(dag) {
     var step2 = function(acc) {
       return function(mod6) {
-        var deps = map17(function(v) {
+        var deps = map18(function(v) {
           return v.target;
         })(outgoing3(mod6)(dag));
         var depLayers = mapMaybe(function(d) {
@@ -14783,7 +15833,7 @@
   var buildDAG = function(inScope) {
     return function(importsByModule) {
       var edgesFor = function(v2) {
-        return map17(function(dep) {
+        return map18(function(dep) {
           return {
             source: v2.value0,
             target: dep,
@@ -14819,7 +15869,7 @@
   var parTraverse2 = /* @__PURE__ */ parTraverse(parallelAff)(applicativeParAff)(traversableArray);
   var div3 = /* @__PURE__ */ div(euclideanRingInt);
   var fromFoldable16 = /* @__PURE__ */ fromFoldable2(ordString)(foldableArray);
-  var map18 = /* @__PURE__ */ map(functorArray);
+  var map19 = /* @__PURE__ */ map(functorArray);
   var lookup7 = /* @__PURE__ */ lookup(ordString);
   var discard2 = /* @__PURE__ */ discard(discardUnit);
   var liftEffect3 = /* @__PURE__ */ liftEffect(monadEffectAff);
@@ -15153,7 +16203,7 @@
     return function(layers) {
       return function(fetched) {
         var total = length(order);
-        var bySource = fromFoldable16(map18(function(f) {
+        var bySource = fromFoldable16(map19(function(f) {
           return new Tuple(f.moduleName, f);
         })(fetched));
         return mapWithIndex2(function(i) {
@@ -15192,10 +16242,10 @@
   var main = /* @__PURE__ */ (function() {
     return launchAff_(discard2(bindAff)(liftEffect3(log("[ThePrelude] fetching " + (show6(length(manifest)) + " modules"))))(function() {
       return bind9(parTraverse2(fetchEntry)(manifest))(function(fetched) {
-        var inScope = fromFoldable17(map18(function(v) {
+        var inScope = fromFoldable17(map19(function(v) {
           return v.moduleName;
         })(manifest));
-        var imports = fromFoldable16(map18(function(f) {
+        var imports = fromFoldable16(map19(function(f) {
           return new Tuple(f.moduleName, filter(function(v) {
             return v !== "Prelude";
           })(parseImports(f.source)));
@@ -15206,8 +16256,8 @@
           return fromMaybe(0)(lookup7(m)(layers));
         })(topoOrder(dag));
         var resolved = orderResolved(order)(layers)(fetched);
-        var bubbles2 = map18(toBubble)(resolved);
-        var articles = map18(renderOne)(resolved);
+        var bubbles2 = map19(toBubble)(resolved);
+        var articles = map19(renderOne)(resolved);
         var bookHtml = wrapBook(articles);
         return liftEffect3(function __do3() {
           setHtml("#book")(bookHtml)();
