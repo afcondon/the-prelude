@@ -8,3 +8,4 @@ node_modules/
 # `public/` tree as the gh-pages branch (`git subtree push --prefix
 # public origin gh-pages`), so the built artifact has to live in main's
 # HEAD. Re-bundle and commit when source changes.
+.direnv/
