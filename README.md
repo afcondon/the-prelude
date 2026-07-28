@@ -4,7 +4,18 @@ PureScript's [`purescript-prelude`](https://github.com/purescript/purescript-pre
 
 Companion to [The Elements of PureScript Style](https://github.com/afcondon/elements-of-purescript-style); they sit as peer repos under `code-typography/`.
 
-**Live**: published to GitHub Pages — eventually `theprelude.purescri.pt` (CNAME pending), for now `https://afcondon.github.io/the-prelude/`.
+> **Superseded — see the Specimen demo instead.**
+>
+> **<https://afcondon.github.io/specimen/>**
+>
+> Specimen's own demo site now covers everything this repository was
+> built to show, and it is the one that gets maintained. This repo is
+> kept for its history and for the beeswarm/topological-sort work, not
+> deleted, but the demo link above is the live thing to look at.
+>
+> The previously advertised page — `https://afcondon.github.io/the-prelude/`,
+> eventually `theprelude.purescri.pt` — is no longer the place to send
+> people.
 
 ## What's in it
 
@@ -127,9 +138,24 @@ Specimen is **library code only** — it doesn't know which book is being render
 
 ## Status
 
-Early publication — content is sparse (sample commentary on two modules). The plan is to swap the demo content for [Phil Freeman's *Counterexamples of Type Classes*](https://blog.functorial.com/posts/2015-12-06-Counterexamples.html) commentary as a proper first track.
+**Superseded by the [Specimen demo](https://afcondon.github.io/specimen/).**
+Specimen — the typesetting engine this repo was built to exercise — now
+demonstrates the same capabilities directly, and does so as part of the
+library that is actually maintained. There is no longer a reason to send
+anyone here first.
 
-PRs to add commentary are welcome — see *Commentary* above for the markdown format.
+Kept rather than deleted, because two things in it are worth preserving:
+the topological sort of the import graph that determines module order, and
+the force-directed beeswarm sidebar. Neither has a home in Specimen yet.
+
+Not being actively developed. The old plan — swapping the sample commentary
+for [Phil Freeman's *Counterexamples of Type Classes*](https://blog.functorial.com/posts/2015-12-06-Counterexamples.html)
+as a first proper track — would now more sensibly land in Specimen.
+
+Note the build pins exact registry versions in `extraPackages`, including
+`hylograph-simulation: "0.5.0"`. That pin is deliberately not being chased
+forward as the Hylograph libraries move; if this repo is ever revived,
+expect to update those pins first.
 
 ## Acknowledgements
 
