@@ -2,13 +2,13 @@ workspace:
   packageSet:
     registry: 77.13.1
   extraPackages:
-    specimen:
-      path: /Users/afc/work/afc-work/code-typography/specimen
+    specimen: "0.1.0"
     # Hylograph libs the beeswarm and the import graph need.
-    hylograph-graph: "0.3.0"
-    hylograph-selection: "0.5.1"
-    hylograph-simulation: "0.5.0"
-    hylograph-transitions: "0.1.0"
+    hylograph-graph: "0.3.2"
+    hylograph-selection: "0.8.0"
+    hylograph-simulation: "2.0.3"
+    hylograph-transitions: "0.1.1"
+    hylograph-forces: "0.2.0"
 
 package:
   name: the-prelude

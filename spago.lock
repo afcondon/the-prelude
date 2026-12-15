@@ -682,13 +682,12 @@
       }
     },
     "extra_packages": {
-      "hylograph-graph": "0.3.0",
-      "hylograph-selection": "0.5.1",
-      "hylograph-simulation": "0.5.0",
-      "hylograph-transitions": "0.1.0",
-      "specimen": {
-        "path": "/Users/afc/work/afc-work/code-typography/specimen"
-      }
+      "hylograph-forces": "0.2.0",
+      "hylograph-graph": "0.3.2",
+      "hylograph-selection": "0.8.0",
+      "hylograph-simulation": "2.0.3",
+      "hylograph-transitions": "0.1.1",
+      "specimen": "0.1.0"
     }
   },
   "packages": {
@@ -1204,10 +1203,32 @@
         "unsafe-coerce"
       ]
     },
+    "hylograph-forces": {
+      "type": "registry",
+      "version": "0.2.0",
+      "integrity": "sha256-Pr8L2ezn6omDAHGwE0WzRHGMV0JF7F414KhyoVYj6kE=",
+      "dependencies": [
+        "arrays",
+        "effect",
+        "either",
+        "foldable-traversable",
+        "functions",
+        "integers",
+        "lists",
+        "maybe",
+        "nullable",
+        "numbers",
+        "ordered-collections",
+        "prelude",
+        "refs",
+        "st",
+        "tuples"
+      ]
+    },
     "hylograph-graph": {
       "type": "registry",
-      "version": "0.3.0",
-      "integrity": "sha256-/0tXvvkDmwJ9VxFprJeE8QZB0Pyv6Aon362lhUWbP/I=",
+      "version": "0.3.2",
+      "integrity": "sha256-j8zZNmuSzYWxPlHaO7DQaqKb0ehNAQK+nDgTuGXw7p4=",
       "dependencies": [
         "arrays",
         "either",
@@ -1226,12 +1247,13 @@
     },
     "hylograph-selection": {
       "type": "registry",
-      "version": "0.5.1",
-      "integrity": "sha256-/cxTLlzBYBrQiL80+roo0irozdHAyf++31pd2sYUvOQ=",
+      "version": "0.8.0",
+      "integrity": "sha256-Gqnwdr+DyQqmoGtql9ixEesrVJihWO7l+acBTAnfpMI=",
       "dependencies": [
         "arrays",
         "colors",
         "contravariant",
+        "control",
         "datetime",
         "effect",
         "either",
@@ -1256,7 +1278,6 @@
         "typelevel-prelude",
         "unsafe-coerce",
         "web-dom",
-        "web-events",
         "web-html",
         "web-pointerevents",
         "web-uievents"
@@ -1264,15 +1285,19 @@
     },
     "hylograph-simulation": {
       "type": "registry",
-      "version": "0.5.0",
-      "integrity": "sha256-gWcNTjxi0PyUB5zvKIPkhTVuqtjHkiTx+aem0Sshbak=",
+      "version": "2.0.3",
+      "integrity": "sha256-kO4a1BEPVaAsbm2EJTbsZEq9wQJpPH0pzTOhW+6C7zI=",
       "dependencies": [
         "aff",
         "arrays",
         "console",
         "effect",
+        "either",
+        "exceptions",
         "foldable-traversable",
         "foreign-object",
+        "functions",
+        "hylograph-forces",
         "hylograph-selection",
         "hylograph-transitions",
         "integers",
@@ -1290,8 +1315,8 @@
     },
     "hylograph-transitions": {
       "type": "registry",
-      "version": "0.1.0",
-      "integrity": "sha256-4OxA786UfwAbJYVyLKrbtR7Pc+B1chPKvYkmhh5ye04=",
+      "version": "0.1.1",
+      "integrity": "sha256-GBNkHj4E8qPHPwE98esVmDxsiStdr1IUjpvWyX7pEs4=",
       "dependencies": [
         "arrays",
         "control",
@@ -1551,8 +1576,9 @@
       ]
     },
     "specimen": {
-      "type": "local",
-      "path": "/Users/afc/work/afc-work/code-typography/specimen",
+      "type": "registry",
+      "version": "0.1.0",
+      "integrity": "sha256-DphrdPf3iB9Un2IyXAb3e0kl3O9eufrv4wPzYFXqo7M=",
       "dependencies": [
         "aff",
         "aff-promise",
