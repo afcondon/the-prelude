@@ -25,12 +25,12 @@ import Effect.Class (liftEffect)
 import Effect.Console (log)
 
 import Specimen.Block (extractBlocks)
-import Specimen.Mount (setHtml)
 import Specimen.Preprocess (glyphify)
-import Specimen.Render (renderDocument, NoteCard)
+import Specimen.Render (renderDocumentHtml, NoteCard)
 import Specimen.Source (fetchText)
 
 import ThePrelude.Beeswarm as Beeswarm
+import ThePrelude.Mount (setHtml)
 import ThePrelude.Topo (buildDAG, layerOf, parseImports, topoOrder)
 
 -- | One module to be rendered.
@@ -210,11 +210,12 @@ orderResolved order layers fetched =
 renderOne :: Resolved -> String
 renderOne r =
   let
-    article = renderDocument
+    article = renderDocumentHtml
       { moduleSlug: r.moduleName
       , source:     r.package
       , blocks:     extractBlocks (glyphify r.source)
       , notes:      r.notes
+      , foreignSidecar: Nothing
       }
   in
        "<div class=\"book-module\""

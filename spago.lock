@@ -10,7 +10,6 @@
             "effect",
             "either",
             "foldable-traversable",
-            "hylograph-d3-kernel",
             "hylograph-graph",
             "hylograph-selection",
             "hylograph-simulation",
@@ -683,15 +682,10 @@
       }
     },
     "extra_packages": {
-      "hylograph-d3-kernel": "0.1.0",
       "hylograph-graph": "0.3.0",
       "hylograph-selection": "0.5.1",
       "hylograph-simulation": "0.5.0",
-      "hylograph-simulation-core": "0.1.0",
       "hylograph-transitions": "0.1.0",
-      "sigil": {
-        "path": "/Users/afc/work/afc-work/purescript-hylograph-libs/purescript-sigil"
-      },
       "specimen": {
         "path": "/Users/afc/work/afc-work/code-typography/specimen"
       }
@@ -874,6 +868,23 @@
         "type-equality"
       ]
     },
+    "dom-indexed": {
+      "type": "registry",
+      "version": "13.0.0",
+      "integrity": "sha256-Tr9uDQdmKN4TUGMg1/4KzsVu5zPa8OqKB4N6/S2a8vU=",
+      "dependencies": [
+        "datetime",
+        "media-types",
+        "prelude",
+        "strings",
+        "web-clipboard",
+        "web-events",
+        "web-html",
+        "web-pointerevents",
+        "web-touchevents",
+        "web-uievents"
+      ]
+    },
     "effect": {
       "type": "registry",
       "version": "4.0.0",
@@ -983,6 +994,16 @@
         "unsafe-coerce"
       ]
     },
+    "fork": {
+      "type": "registry",
+      "version": "6.0.0",
+      "integrity": "sha256-0keBVeZZg1eCZEy/En1CohVW829gQUqKtqBNIRa93/A=",
+      "dependencies": [
+        "aff",
+        "prelude",
+        "transformers"
+      ]
+    },
     "free": {
       "type": "registry",
       "version": "7.1.0",
@@ -1000,6 +1021,23 @@
         "prelude",
         "tailrec",
         "transformers",
+        "tuples",
+        "unsafe-coerce"
+      ]
+    },
+    "freeap": {
+      "type": "registry",
+      "version": "7.0.0",
+      "integrity": "sha256-e7SiV9rg+rVARsU9cxA/02sps7ubogvVgYwj8nWosX4=",
+      "dependencies": [
+        "const",
+        "either",
+        "gen",
+        "lists",
+        "newtype",
+        "nonempty",
+        "prelude",
+        "tailrec",
         "tuples",
         "unsafe-coerce"
       ]
@@ -1064,24 +1102,106 @@
         "tuples"
       ]
     },
-    "hylograph-d3-kernel": {
+    "halogen": {
       "type": "registry",
-      "version": "0.1.0",
-      "integrity": "sha256-jP+uXTD1GhiZP1eXwANOcpifA7vI364NJWGEP1XLfx0=",
+      "version": "7.0.0",
+      "integrity": "sha256-YrUm27QEiE1DyGaGJ5MNLVg4H/P3gnX/NVv1gRtWjB4=",
+      "dependencies": [
+        "aff",
+        "bifunctors",
+        "console",
+        "control",
+        "dom-indexed",
+        "effect",
+        "either",
+        "exceptions",
+        "foldable-traversable",
+        "foreign",
+        "fork",
+        "free",
+        "freeap",
+        "functions",
+        "halogen-subscriptions",
+        "halogen-vdom",
+        "lazy",
+        "lists",
+        "maybe",
+        "media-types",
+        "newtype",
+        "ordered-collections",
+        "parallel",
+        "prelude",
+        "profunctor",
+        "refs",
+        "strings",
+        "tailrec",
+        "transformers",
+        "tuples",
+        "unfoldable",
+        "unsafe-coerce",
+        "unsafe-reference",
+        "web-clipboard",
+        "web-dom",
+        "web-events",
+        "web-file",
+        "web-html",
+        "web-touchevents",
+        "web-uievents"
+      ]
+    },
+    "halogen-subscriptions": {
+      "type": "registry",
+      "version": "2.0.0",
+      "integrity": "sha256-1eBtVZENgGtKuOY9H0iuYD3dO1CSqmOIyhYe4OhypOU=",
       "dependencies": [
         "arrays",
+        "contravariant",
+        "control",
         "effect",
         "foldable-traversable",
-        "foreign-object",
-        "hylograph-simulation-core",
         "maybe",
+        "prelude",
+        "refs",
+        "safe-coerce",
+        "unsafe-reference"
+      ]
+    },
+    "halogen-vdom": {
+      "type": "registry",
+      "version": "8.0.0",
+      "integrity": "sha256-jk6aj/tH630skFVk6mB5Q+0g2zb897KX72T63fJhJ2Y=",
+      "dependencies": [
+        "arrays",
+        "bifunctors",
+        "effect",
+        "foreign",
+        "foreign-object",
+        "functions",
+        "maybe",
+        "newtype",
         "nullable",
-        "ordered-collections",
         "prelude",
         "refs",
         "tuples",
-        "typelevel-prelude",
-        "web-dom"
+        "unsafe-coerce",
+        "web-dom",
+        "web-events"
+      ]
+    },
+    "halogen-vdom-string-renderer": {
+      "type": "registry",
+      "version": "0.5.0",
+      "integrity": "sha256-C1IWOLKDc3nriNd2rnZbXLe5o/5NQxaIucUQHY7tmbY=",
+      "dependencies": [
+        "arrays",
+        "foreign",
+        "halogen-vdom",
+        "maybe",
+        "ordered-collections",
+        "prelude",
+        "strings",
+        "tuples",
+        "unsafe-coerce"
       ]
     },
     "hylograph-graph": {
@@ -1168,21 +1288,6 @@
         "web-dom"
       ]
     },
-    "hylograph-simulation-core": {
-      "type": "registry",
-      "version": "0.1.0",
-      "integrity": "sha256-t5hU6gx2zRbtaehPB8a2fFPYy3HuNWUQ3QCL2RXqwlw=",
-      "dependencies": [
-        "arrays",
-        "effect",
-        "foreign-object",
-        "integers",
-        "maybe",
-        "ordered-collections",
-        "prelude",
-        "refs"
-      ]
-    },
     "hylograph-transitions": {
       "type": "registry",
       "version": "0.1.0",
@@ -1247,37 +1352,18 @@
         "prelude"
       ]
     },
-    "language-cst-parser": {
+    "js-promise": {
       "type": "registry",
-      "version": "0.14.1",
-      "integrity": "sha256-tnue0oM2/EmyNJmLoJDnmUDfinKLJHi2fcSGt7d6ewU=",
+      "version": "1.0.0",
+      "integrity": "sha256-u+6+ofIwT5XhT2fbMu4dShwkyWGfPRt9642Cnzw/Wvk=",
       "dependencies": [
-        "arrays",
-        "const",
-        "control",
-        "either",
-        "enums",
+        "effect",
+        "exceptions",
         "foldable-traversable",
-        "free",
         "functions",
-        "functors",
-        "identity",
-        "integers",
-        "lazy",
-        "lists",
         "maybe",
         "newtype",
-        "numbers",
-        "ordered-collections",
-        "partial",
-        "prelude",
-        "st",
-        "strings",
-        "transformers",
-        "tuples",
-        "typelevel-prelude",
-        "unfoldable",
-        "unsafe-coerce"
+        "prelude"
       ]
     },
     "lazy": {
@@ -1464,23 +1550,6 @@
         "unsafe-coerce"
       ]
     },
-    "sigil": {
-      "type": "local",
-      "path": "/Users/afc/work/afc-work/purescript-hylograph-libs/purescript-sigil",
-      "dependencies": [
-        "arrays",
-        "effect",
-        "integers",
-        "language-cst-parser",
-        "maybe",
-        "ordered-collections",
-        "prelude",
-        "strings",
-        "tuples",
-        "unsafe-coerce",
-        "web-dom"
-      ]
-    },
     "specimen": {
       "type": "local",
       "path": "/Users/afc/work/afc-work/code-typography/specimen",
@@ -1490,17 +1559,19 @@
         "arrays",
         "console",
         "effect",
+        "either",
+        "exceptions",
         "foldable-traversable",
-        "language-cst-parser",
+        "halogen",
+        "halogen-vdom-string-renderer",
         "maybe",
+        "newtype",
         "nullable",
         "ordered-collections",
         "prelude",
-        "sigil",
         "strings",
         "tuples",
-        "web-dom",
-        "web-html"
+        "web-dom"
       ]
     },
     "st": {
@@ -1632,6 +1703,30 @@
       "integrity": "sha256-0L1QsaY20OILjfU5TV72d3U/tSjhmL9hJ32WMp857Lk=",
       "dependencies": []
     },
+    "unsafe-reference": {
+      "type": "registry",
+      "version": "5.0.0",
+      "integrity": "sha256-ttSJTQUnK8AK2eGOsfRxLUJEDPL6pnmExjbiOqfwC6I=",
+      "dependencies": [
+        "prelude"
+      ]
+    },
+    "web-clipboard": {
+      "type": "registry",
+      "version": "6.0.0",
+      "integrity": "sha256-3CV0txwKddLoj8qBrRjUWbiX0M8+rnOpi1iApr5PEb0=",
+      "dependencies": [
+        "effect",
+        "functions",
+        "js-promise",
+        "maybe",
+        "nullable",
+        "prelude",
+        "unsafe-coerce",
+        "web-events",
+        "web-html"
+      ]
+    },
     "web-dom": {
       "type": "registry",
       "version": "6.0.0",
@@ -1734,6 +1829,20 @@
         "prelude",
         "unsafe-coerce",
         "web-events"
+      ]
+    },
+    "web-touchevents": {
+      "type": "registry",
+      "version": "4.0.0",
+      "integrity": "sha256-H02c53BJlHDlAgogj/x8bM7PagJjhMMrMPYy9I7Rf0s=",
+      "dependencies": [
+        "functions",
+        "maybe",
+        "nullable",
+        "prelude",
+        "unsafe-coerce",
+        "web-events",
+        "web-uievents"
       ]
     },
     "web-uievents": {
