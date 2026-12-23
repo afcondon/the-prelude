@@ -275,7 +275,7 @@ renderNodes nodes = do
 
 nodesTree :: Array BeeswarmNode -> Tree
 nodesTree nodes =
-  forEach "bubbles" Group nodes nodeKey nodeTemplate
+  forEach "bubbles" nodes nodeKey nodeTemplate
   where
   nodeKey n = show n.id
 
